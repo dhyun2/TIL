@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
 import { categories } from '@til/journal/notes';
 
 const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
@@ -12,13 +13,25 @@ export function signature(body) {
   return createHash('sha256').update([model, guide, JSON.stringify(categories), body].join('\0')).digest('hex');
 }
 
+async function fetchGemini(url, options) {
+  const retryDelays = [2_000, 4_000];
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, options);
+    if (response.status !== 503 || attempt === retryDelays.length) return response;
+    await response.body?.cancel();
+    const waitMs = retryDelays[attempt];
+    console.warn(`Gemini HTTP 503 · ${waitMs / 1000}초 뒤 재시도 (${attempt + 1}/${retryDelays.length})`);
+    await delay(waitMs, undefined, { signal: options.signal });
+  }
+}
+
 async function generate(instructions, input, fields) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw Error('GEMINI_API_KEY를 저장소 Actions secret에 등록해 주세요.');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
   const started = Date.now();
   console.info(`Gemini ${model} 요청 시작 (제한 ${timeoutMs / 1000}초)`);
-  const response = await fetch(url, {
+  const response = await fetchGemini(url, {
     method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
     signal: AbortSignal.timeout(timeoutMs),
     body: JSON.stringify({
