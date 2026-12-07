@@ -5,6 +5,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-07 · [Next.js 16.5 릴리스 노트를 읽고](https://dhyun2.github.io/TIL/notes/2026-12-07/03/)
 - 2026-12-07 · [Claude Code 팀은 어떻게 코드 리뷰를 진행할까요?](https://dhyun2.github.io/TIL/notes/2026-12-07/02/)
 - 2026-12-07 · [CORS 훑어보기](https://dhyun2.github.io/TIL/notes/2026-12-07/01/)
 - 2026-11-26 · [구글 엔지니어들이 실제 운영 환경에서 AI 에이전트를 구축하는 방법](https://dhyun2.github.io/TIL/notes/2026-11-26/01/)
