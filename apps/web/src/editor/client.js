@@ -34,6 +34,34 @@ async function api(action, body, binary = false) {
 const escape = value => String(value ?? '').replace(/[&<>"]/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 
+function followCaret() {
+  const doc = output.contentDocument;
+  if (!doc?.scrollingElement) return;
+  const offset = source.selectionDirection === 'backward' ? source.selectionStart : source.selectionEnd;
+  const blocks = doc.querySelectorAll('.note-body > [data-source-start]');
+  let target;
+  for (const block of blocks) {
+    if (Number(block.dataset.sourceStart) > offset) break;
+    target = block;
+  }
+  if (!target) {
+    doc.scrollingElement.scrollTop = 0;
+    return;
+  }
+  const start = Number(target.dataset.sourceStart);
+  const end = Number(target.dataset.sourceEnd);
+  const fraction = Math.min(1, (offset - start) / Math.max(1, end - start));
+  const rect = target.getBoundingClientRect();
+  const height = doc.documentElement.clientHeight;
+  const point = rect.top + fraction * rect.height;
+  if (point < height * 0.15 || point > height * 0.85) {
+    doc.scrollingElement.scrollTop += point - height / 2;
+  }
+}
+
+output.addEventListener('load', followCaret);
+source.addEventListener('selectionchange', followCaret);
+
 function preview() {
   const id = ++previewId;
   clearTimeout(timer);
@@ -72,6 +100,7 @@ async function load() {
     const local = draft && draft.source !== data.source ? draft : null;
     revision = local ? local.revision : data.revision;
     source.value = local ? local.source : data.source;
+    source.setSelectionRange(0, 0);
     sessionStorage.setItem(prefix + 'day', day.value);
     sessionStorage.setItem(selectionKey(), post.value);
     status.textContent = local ? '작성 중인 초안을 복원했어요.' : data.revision ? '저장된 기록을 열었어요.' : '새 기록이에요.';

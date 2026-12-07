@@ -79,8 +79,8 @@ export async function POST({ request, url, clientAddress }) {
   if (typeof source !== 'string') return fail('Markdown을 입력해 주세요.');
   if (action === 'preview') {
     try {
-      const { frontmatter, content } = parseFrontmatter(source);
-      const { code } = await processor.render(content, { frontmatter: { postId } });
+      const { frontmatter, content } = parseFrontmatter(source, { frontmatter: 'empty-with-spaces' });
+      const { code } = await processor.render(content, { frontmatter: { postId, editorPreview: true } });
       return Response.json({ title: frontmatter.title, summary: frontmatter.summary, level: frontmatter.level,
         html: code });
     } catch {

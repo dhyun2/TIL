@@ -14,6 +14,17 @@ function noteMarkdown() {
     }
     resolveImages(tree);
 
+    if (file.data.astro.frontmatter.editorPreview) {
+      // Wrapping the block keeps its source range intact through syntax highlighting.
+      tree.children = tree.children.flatMap(block => {
+        const { start, end } = block.position;
+        return [
+          { type: 'html', value: `<div data-source-start="${start.offset}" data-source-end="${end.offset}">` },
+          block,
+          { type: 'html', value: '</div>' },
+        ];
+      });
+    }
   };
 }
 
