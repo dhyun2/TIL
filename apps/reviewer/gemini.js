@@ -1,15 +1,14 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync } from 'node:fs';
-import { setTimeout as delay } from 'node:timers/promises';
 import { categories } from '@til/journal/notes';
 
-const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+const flashLite = 'gemini-3.1-flash-lite';
+const model = process.env.GEMINI_MODEL || flashLite;
 const guide = readFileSync(new URL('../../docs/study-review.md', import.meta.url), 'utf8');
 const conversationGuide = '학습 대화에서 작성자의 발언에 한국어로 직접 답한다. 글과 앞선 대화에서 근거를 짚고 필요할 때만 점검 질문을 하나 덧붙인다. 작성자의 발언이나 실험 결과를 만들어내지 않는다.';
 const text = { type: 'string' };
-const timeoutMs = 80_000;
-const attempts = [model, model, process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite'];
-const backoffMs = [10_000, 30_000];
+const timeoutMs = 300_000;
+const attempts = [model, model === flashLite ? 'gemini-3.8-flash' : flashLite];
 
 export function signature(body) {
   return createHash('sha256').update([model, guide, JSON.stringify(categories), body].join('\0')).digest('hex');
@@ -37,9 +36,7 @@ async function fetchGemini(options) {
       if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + ' · 응답 생성 실패\n');
       throw Error(message);
     }
-    const waitMs = backoffMs[index];
-    console.warn(`${message} · ${waitMs / 1000}초 뒤 재시도`);
-    await delay(waitMs);
+    console.warn(`${message} · ${attempts[index + 1]}로 전환`);
   }
 }
 
