@@ -5,7 +5,7 @@ import LatestNote from '../components/LatestNote.astro';
 import NoteSummary from '../components/NoteSummary.astro';
 import Topics from '../components/Topics.astro';
 import { categories, months, notes } from '../lib/notes';
-import { repository } from '../lib/paths';
+import { repository, sitePath } from '../lib/paths';
 ---
 <Layout current="records">
   <header class="page-heading"><h1>공부 기록</h1></header>
@@ -13,7 +13,9 @@ import { repository } from '../lib/paths';
   <StudyCalendar notes={notes} />
   <section id="notes" class="archive" aria-labelledby="archive-title">
     <div class="archive-toolbar">
-      <div class="archive-heading"><h2 id="archive-title">모든 기록</h2><span class="count" data-filter-status role="status">{notes.length}편</span></div>
+      <div class="archive-heading"><h2 id="archive-title">모든 기록</h2><span class="count" data-filter-status role="status">{notes.length}편</span>
+        <a class="archive-reset" data-reset-day href={sitePath() + '#notes'} hidden>모든 기록 보기</a>
+      </div>
       {notes.length > 0 && <form class="filters" data-record-filters role="search" aria-label="공부 기록 검색">
         <label class="search-field"><span class="sr-only">제목, 요약, 주제 검색</span><input type="search" name="q" placeholder="기록 검색" /></label>
         <label class="category-field"><span class="sr-only">분야</span><select name="category">
@@ -25,7 +27,7 @@ import { repository } from '../lib/paths';
       <div class="month-heading"><h3 id={'month-' + month}>{month.replace('-', '년 ')}월</h3>
         <span class="count"><span data-month-count>{entries.length}</span>편</span>
       </div>
-      <ul class="archive-list" role="list">{entries.map((note, index) => <li id={entries[index - 1]?.day !== note.day ? 'day-' + note.day : undefined} data-record data-categories={note.areas.join(' ')} data-topics={note.tags.join(' ')}>
+      <ul class="archive-list" role="list">{entries.map((note, index) => <li id={entries[index - 1]?.day !== note.day ? 'day-' + note.day : undefined} data-record data-day={note.day} data-categories={note.areas.join(' ')} data-topics={note.tags.join(' ')}>
         <a class="note-card" href={note.url}><NoteSummary note={note} />
           <div class="card-footer"><Topics areas={note.areas} />
             {note.level && <span class="note-level">난이도 · {note.level}</span>}

@@ -7,6 +7,10 @@
   const results = document.querySelector("[data-filter-status]");
   const empty = document.querySelector("[data-filter-empty]");
   const noRecords = document.querySelector("[data-records-empty]");
+  const heading = document.querySelector("#archive-title");
+  const resetDay = document.querySelector("[data-reset-day]");
+  const days = Array.from(document.querySelectorAll("[data-calendar-day]"));
+  let day = "";
   const normalize = (text) => text.normalize("NFKC").toLocaleLowerCase("ko").trim();
   const months = Array.from(document.querySelectorAll("[data-record-month]"), (month) => ({
     month,
@@ -26,7 +30,8 @@
     for (const group of months) {
       let inMonth = 0;
       for (const record of group.records) {
-        const matches = (!selected || record.categories.includes(selected))
+        const matches = (!day || record.entry.dataset.day === day)
+          && (!selected || record.categories.includes(selected))
           && terms.every((term) => record.text.includes(term));
         record.entry.hidden = !matches;
         if (matches) inMonth += 1;
@@ -43,6 +48,14 @@
 
   const readUrl = () => {
     const params = new URLSearchParams(location.search);
+    const cell = days.find((link) => link.dataset.calendarDay === params.get("day"));
+    day = cell?.dataset.calendarDay || "";
+    for (const link of days) link.removeAttribute("aria-current");
+    if (cell) cell.setAttribute("aria-current", "date");
+    heading.textContent = day ? new Intl.DateTimeFormat("ko-KR", {
+      year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+    }).format(new Date(day + "T00:00:00Z")) + " 기록" : "모든 기록";
+    resetDay.hidden = !day;
     search.value = params.get("q") || "";
     const requested = params.get("category");
     category.value = Array.from(category.options).some((option) => option.value === requested) ? requested : "";

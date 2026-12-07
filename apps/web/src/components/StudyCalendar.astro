@@ -28,12 +28,18 @@ const count = weeks.flat().filter(cell => !cell.future && cell.entries).length;
       return <div class="week">
         <small class="month-label">{monthStart && (monthStart.date.getUTCMonth() + 1) + '월'}</small>
         {week.map(({ day, entries, future }) => entries && !future
-          ? <a class="day marked" href={entries.length === 1 ? entries[0].url : sitePath() + '#day-' + day} title={day + ' · ' + (entries.length === 1 ? entries[0].title : entries.length + '편')} aria-label={day + ' · ' + (entries.length === 1 ? entries[0].title : entries.length + '편')}></a>
+          ? <a class="day marked" href={sitePath() + '?day=' + day + '#notes'} data-calendar-day={day}
+              data-level={Math.min(entries.length, 5)} title={day + ' · ' + entries.length + '편'}
+              aria-label={day + ' 기록 ' + entries.length + '편 보기'}></a>
           : <span class:list={['day', { future, today: day === today }]} aria-hidden="true" title={future ? undefined : day}></span>)}
       </div>;
     })}
   </div>
-  <footer><span class="mobile-range">최근 16주 표시</span><span><b></b>기록 없음</span><span><b class="ink"></b>기록한 날</span></footer>
+  <footer>
+    <span class="mobile-range">최근 16주 표시</span>
+    <span class="scale" aria-label="하루 기록 수">{['0편', '1편', '2편', '3편', '4편', '5편 이상'].map((label, level) =>
+      <span><b data-level={level}></b>{label}</span>)}</span>
+  </footer>
 </section>
 <style>
   .calendar { margin-top: 24px; padding: clamp(17px, 2.8vw, 30px); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--panel-radius); }
@@ -50,15 +56,20 @@ const count = weeks.flat().filter(cell => !cell.future && cell.entries).length;
   .day { display: block; aspect-ratio: 1; background: #eceef5; border-radius: 25%; }
   .day.today { box-shadow: inset 0 0 0 1px #8695b9; }
   .future { visibility: hidden; }
-  .marked, .ink { background: #5268ac; }
-  .marked:hover, .marked:focus-visible { background: #2f407b; outline: 2px solid #2f407b; outline-offset: 1px; }
-  footer { justify-content: flex-end; gap: 14px; margin-top: 13px; }
+  [data-level="1"] { background: #c3cfef; }
+  [data-level="2"] { background: #9aafe1; }
+  [data-level="3"] { background: #748dc9; }
+  [data-level="4"] { background: #5268ac; }
+  [data-level="5"] { background: #334781; }
+  .marked:hover, .marked:focus-visible, .marked[aria-current] { outline: 2px solid #2f407b; outline-offset: 1px; }
+  footer { flex-wrap: wrap; justify-content: flex-end; gap: 14px; margin-top: 13px; }
   footer span { gap: 5px; font-size: .7rem; }
   b { width: .65rem; height: .65rem; background: #eceef5; border-radius: 3px; }
-  .mobile-range { display: none; }
+  footer .scale { flex-wrap: wrap; gap: 4px 8px; }
+  footer .mobile-range { display: none; }
   @media (max-width: 640px) {
     .plot { grid-template-columns: 1rem repeat(16,minmax(0,1fr)); gap: 4px; }
     .week:nth-last-child(n+17) { display: none; }
-    .mobile-range { display: inline; margin-right: auto; }
+    footer .mobile-range { display: inline; margin-right: auto; }
   }
 </style>

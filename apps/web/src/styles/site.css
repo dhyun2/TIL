@@ -58,7 +58,8 @@ h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 720; line-h
 .archive:target { margin-top: 0; }
 .archive-toolbar, .archive-heading { display: flex; align-items: center; }
 .archive-toolbar { justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 17px; border-bottom: 1px solid var(--rule); }
-.archive-heading { gap: 10px; }
+.archive-heading { flex-wrap: wrap; gap: 4px 10px; }
+.archive-reset { font-size: .8125rem; }
 .archive-heading h2 { margin: 0; font-size: 1.5rem; font-weight: 720; letter-spacing: -.035em; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .filters label { position: relative; min-width: 0; }
