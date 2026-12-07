@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { categories } from '@til/journal/notes';
 
@@ -7,33 +7,47 @@ const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const guide = readFileSync(new URL('../../docs/study-review.md', import.meta.url), 'utf8');
 const conversationGuide = '학습 대화에서 작성자의 발언에 한국어로 직접 답한다. 글과 앞선 대화에서 근거를 짚고 필요할 때만 점검 질문을 하나 덧붙인다. 작성자의 발언이나 실험 결과를 만들어내지 않는다.';
 const text = { type: 'string' };
-const timeoutMs = 300_000;
+const timeoutMs = 80_000;
+const attempts = [model, model, process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite'];
+const backoffMs = [10_000, 30_000];
 
 export function signature(body) {
   return createHash('sha256').update([model, guide, JSON.stringify(categories), body].join('\0')).digest('hex');
 }
 
-async function fetchGemini(url, options) {
-  const retryDelays = [2_000, 4_000];
-  for (let attempt = 0; ; attempt++) {
-    const response = await fetch(url, options);
-    if (response.status !== 503 || attempt === retryDelays.length) return response;
-    await response.body?.cancel();
-    const waitMs = retryDelays[attempt];
-    console.warn(`Gemini HTTP 503 · ${waitMs / 1000}초 뒤 재시도 (${attempt + 1}/${retryDelays.length})`);
-    await delay(waitMs, undefined, { signal: options.signal });
+async function fetchGemini(options) {
+  for (const [index, attemptModel] of attempts.entries()) {
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(attemptModel) + ':generateContent';
+    const attempt = index + 1;
+    console.info(`Gemini ${attemptModel} · 시도 ${attempt}/${attempts.length}`);
+    let failure;
+    try {
+      const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+      if (response.ok) return await response.json();
+      await response.body?.cancel();
+      if (response.status !== 503) throw Error('Gemini HTTP ' + response.status);
+      failure = 'HTTP 503';
+    } catch (error) {
+      if (error.name !== 'TimeoutError') throw error;
+      failure = `${timeoutMs / 1000}초 응답 시간 초과`;
+    }
+
+    const message = `Gemini ${attemptModel} · ${failure} · 시도 ${attempt}/${attempts.length}`;
+    if (attempt === attempts.length) {
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + ' · 응답 생성 실패\n');
+      throw Error(message);
+    }
+    const waitMs = backoffMs[index];
+    console.warn(`${message} · ${waitMs / 1000}초 뒤 재시도`);
+    await delay(waitMs);
   }
 }
 
 async function generate(instructions, input, fields) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw Error('GEMINI_API_KEY를 저장소 Actions secret에 등록해 주세요.');
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-  const started = Date.now();
-  console.info(`Gemini ${model} 요청 시작 (제한 ${timeoutMs / 1000}초)`);
-  const response = await fetchGemini(url, {
+  const payload = await fetchGemini({
     method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
-    signal: AbortSignal.timeout(timeoutMs),
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: instructions }] },
       contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }],
@@ -42,10 +56,7 @@ async function generate(instructions, input, fields) {
       } },
     }),
   });
-  console.info(`Gemini 응답 헤더 수신 · HTTP ${response.status} · ${Date.now() - started}ms`);
-  if (!response.ok) throw Error('Gemini HTTP ' + response.status + ' · 키, 모델, 할당량을 확인하세요.');
-  const candidate = (await response.json()).candidates?.[0];
-  console.info(`Gemini 응답 본문 수신 완료 · ${Date.now() - started}ms`);
+  const candidate = payload.candidates?.[0];
   if (candidate?.finishReason !== 'STOP') throw Error('Gemini 응답이 완료되지 않았습니다.');
   return JSON.parse(candidate.content.parts.filter(part => !part.thought).map(part => part.text).join(''));
 }
