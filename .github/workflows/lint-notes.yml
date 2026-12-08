@@ -3,8 +3,6 @@ name: 공부 기록 규격
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
 
 permissions:
   contents: read

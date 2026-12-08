@@ -86,7 +86,7 @@ Mermaid와 수식은 별도의 렌더러를 사용하지 않는다.
 | 첫 문단 표지 | 사진 설명과 HTTPS 주소 또는 실제로 존재하는 `./assets/` 파일 경로 |
 | 선택 필드 | `example`은 불리언. `review_thread`는 `role`과 `text`를 가진 배열. 기존 글의 `learning`은 등록된 `category`와 `topic`을 가진 배열 |
 
-전체 검사와 글 하나 검사는 각각 아래처럼 실행한다. 오류 메시지에 파일명과 고칠 항목이 표시된다. PR과 `main` 푸시에서도 **TIL Markdown lint**가 실행된다. 이 검사는 PR의 Checks 탭에서 확인한다.
+전체 검사와 글 하나 검사는 각각 아래처럼 실행한다. 오류 메시지에 파일명과 고칠 항목이 표시된다. PR의 Checks 탭에서 **TIL Markdown lint** 결과를 확인한다. `main`에 반영되어 Pages 배포가 실행되면 리뷰와 목차를 반영한 뒤 같은 명령으로 최종 검사한다.
 
 ```sh
 pnpm lint:notes
