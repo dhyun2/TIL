@@ -5,6 +5,8 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-09 · [분산 메시지 큐](https://dhyun2.github.io/TIL/notes/2026-12-09/04/)
+- 2026-12-09 · [탭을 전환해도 타이머는 계속 돌아갈까?](https://dhyun2.github.io/TIL/notes/2026-12-09/03/)
 - 2026-12-09 · [localStorage 자동 저장이 입력을 늦추는 이유](https://dhyun2.github.io/TIL/notes/2026-12-09/02/)
 - 2026-12-09 · [BroadcastChannel로 브라우저 탭 동기화하기](https://dhyun2.github.io/TIL/notes/2026-12-09/01/)
 - 2026-12-08 · [critical-script, 배달의민족 웹뷰 로딩 성능을 30% 개선한 인라인 스크립트 로딩 전략 이야기](https://dhyun2.github.io/TIL/notes/2026-12-08/01/)
