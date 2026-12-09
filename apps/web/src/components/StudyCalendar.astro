@@ -50,7 +50,7 @@ const count = weeks.flat().filter(cell => !cell.future && cell.entries).length;
   p span { margin-inline: 2px; }
   strong { color: var(--ink); }
   .plot { --gap: clamp(2px,.28vw,4px); display: grid; grid-template-columns: 1rem repeat(52,minmax(0,1fr)); gap: var(--gap); margin-top: 18px; }
-  .axes, .week { display: grid; grid-template-rows: 1.25rem repeat(7,1fr); gap: var(--gap); }
+  .axes, .week { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1.25rem repeat(7,1fr); gap: var(--gap); }
   small { font-size: .65rem; white-space: nowrap; line-height: 1; }
   .axes small { align-self: center; }
   .day { display: block; aspect-ratio: 1; background: #eceef5; border-radius: 25%; }
@@ -68,7 +68,7 @@ const count = weeks.flat().filter(cell => !cell.future && cell.entries).length;
   footer .scale { flex-wrap: wrap; gap: 4px 8px; }
   footer .mobile-range { display: none; }
   @media (max-width: 640px) {
-    .plot { grid-template-columns: 1rem repeat(16,minmax(0,1fr)); gap: 4px; }
+    .plot { --gap: 4px; grid-template-columns: 1rem repeat(16,minmax(0,1fr)); }
     .week:nth-last-child(n+17) { display: none; }
     footer .mobile-range { display: inline; margin-right: auto; }
   }

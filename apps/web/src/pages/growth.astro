@@ -26,7 +26,7 @@ const [initialArea] = rankedAreas;
         <div class="panel-heading"><h3>{label}</h3>{notes.length > 0 &&
           <a class="preview-all" aria-label={label + ' 기록 전체 보기'} href={sitePath() + '?category=' + key + '#notes'}>전체 보기<span class="chevron" aria-hidden="true"></span></a>}</div>
         {notes.length ? <ul class="note-list" role="list">{notes.slice(0, 4).map(note =>
-          <li><div class="note-row"><NoteSummary note={note} /></div></li>)}</ul> :
+          <li><a class="note-row" href={note.url}><NoteSummary note={note} /></a></li>)}</ul> :
           <p class="panel-empty">이 분야의 기록이 아직 없어요.</p>}
       </div>)}
     </section>
