@@ -5,6 +5,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-09 · [BroadcastChannel로 브라우저 탭 동기화하기](https://dhyun2.github.io/TIL/notes/2026-12-09/01/)
 - 2026-12-08 · [critical-script, 배달의민족 웹뷰 로딩 성능을 30% 개선한 인라인 스크립트 로딩 전략 이야기](https://dhyun2.github.io/TIL/notes/2026-12-08/01/)
 - 2026-12-07 · [Next.js 16.5 릴리스 노트를 읽고](https://dhyun2.github.io/TIL/notes/2026-12-07/03/)
 - 2026-12-07 · [Claude Code 팀은 어떻게 코드 리뷰를 진행할까요?](https://dhyun2.github.io/TIL/notes/2026-12-07/02/)
