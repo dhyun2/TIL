@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { categories } from '@til/journal/notes';
+import { quizFormat } from '@til/journal/quiz';
+
+const technicalCategories = Object.fromEntries(Object.entries(categories).filter(([key]) => key !== quizFormat));
 
 const flashLite = 'gemini-3.1-flash-lite';
 const model = process.env.GEMINI_MODEL || flashLite;
@@ -17,7 +20,7 @@ const attempts = [
 ];
 
 export function signature(body) {
-  return createHash('sha256').update([model, guide, JSON.stringify(categories), body].join('\0')).digest('hex');
+  return createHash('sha256').update([model, guide, JSON.stringify(technicalCategories), body].join('\0')).digest('hex');
 }
 
 async function fetchGemini(options) {
@@ -76,8 +79,8 @@ async function generate(instructions, input, fields) {
 }
 
 export async function reviewNote(note, existing_tags) {
-  const allowed = Object.keys(categories);
-  const review = await generate(guide + '\n분야 목록\n' + JSON.stringify(categories), { note, existing_tags }, {
+  const allowed = Object.keys(technicalCategories);
+  const review = await generate(guide + '\n분야 목록\n' + JSON.stringify(technicalCategories), { note, existing_tags }, {
     categories: { type: 'array', items: { type: 'string', enum: allowed } },
     tags: { type: 'array', items: text, maxItems: 3 }, understood: text, follow_up: text, question: text,
   });

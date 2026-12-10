@@ -45,6 +45,14 @@ level: 표준 # 기초 / 표준 / 전문
 If-None-Match가 들어갔고 응답은 304였다. 요청은 발생했지만 본문 전송은 줄었다.
 ```
 
+### FE Quiz 쓰기
+
+채팅으로 작성 보조를 요청할 때 `FE quiz` 또는 `fe퀴즈`라고 쓰고 문제를 전달한다. 로컬 **글쓰기**에서는 **새 FE Quiz 쓰기**를 선택하거나 `pnpm new --fe-quiz "JavaScript 이벤트 루프"`로 새 글을 만든다.
+
+[FE Quiz 템플릿](fe-quiz.md)처럼 `## Q1. 문제 제목` 아래에 문제와 코드 블록을 넣고, 바로 밑의 `### 내 답변`에 자기 답과 이유를 적는다. 문제가 여러 개면 Q2, Q3에도 같은 구조를 반복한다. 예시 템플릿은 답변을 채우기 전까지 공개 기록에 포함되지 않는다.
+
+`format: fe-quiz`가 있으면 **FE Quiz** 분야와 **quiz** 태그가 자동으로 붙는다. 기술 분야와 관련 주제 태그는 기존처럼 PR에서 생성되고, 리뷰 형식도 일반 기록과 같다.
+
 ### 글에 사진 넣기
 
 사진은 글과 같은 폴더의 `assets/`에 둔다. 예를 들어 `content/posts/2026-11-18/01/assets/cache-flow.webp`를 저장한 뒤, 같은 날 글의 YAML을 닫는 `---` 바로 아래 첫 문단에 적는다.
@@ -84,7 +92,7 @@ Mermaid와 수식은 별도의 렌더러를 사용하지 않는다.
 | 상단 YAML | `---`로 여닫고 `title`, `summary`에 비어 있지 않은 문자열 작성 |
 | 본문 | 제목·표지·안내 주석 외에 공부한 내용이 한 줄 이상 필요 |
 | 첫 문단 표지 | 사진 설명과 HTTPS 주소 또는 실제로 존재하는 `./assets/` 파일 경로 |
-| 선택 필드 | `example`은 불리언. `review_thread`는 `role`과 `text`를 가진 배열. 기존 글의 `learning`은 등록된 `category`와 `topic`을 가진 배열 |
+| 선택 필드 | FE Quiz는 `format: fe-quiz`. `example`은 불리언. `review_thread`는 `role`과 `text`를 가진 배열. 기존 글의 `learning`은 등록된 `category`와 `topic`을 가진 배열 |
 
 전체 검사와 글 하나 검사는 각각 아래처럼 실행한다. 오류 메시지에 파일명과 고칠 항목이 표시된다. PR의 Checks 탭에서 **TIL Markdown lint** 결과를 확인한다. `main`에 반영되어 Pages 배포가 실행되면 리뷰와 목차를 반영한 뒤 같은 명령으로 최종 검사한다.
 

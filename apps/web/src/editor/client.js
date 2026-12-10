@@ -4,6 +4,7 @@ import siteCss from '../styles/site.css?inline';
 const editor = document.querySelector('.writer');
 const day = document.querySelector('#write-date');
 const post = document.querySelector('#write-post');
+const newQuiz = 'new-' + editor.dataset.quizFormat;
 const source = document.querySelector('#source');
 const output = document.querySelector('#rendered');
 const status = document.querySelector('#write-status');
@@ -121,7 +122,7 @@ async function listPosts() {
       posts.push({ number: '', title: '작성 중' });
     }
     post.replaceChildren(...posts.map(({ number, title }) =>
-      new Option((number ? number + ' · ' : '') + title, number)), new Option('새 글 쓰기', 'new'));
+      new Option((number ? number + ' · ' : '') + title, number)), new Option('새 글 쓰기', 'new'), new Option('새 FE Quiz 쓰기', newQuiz));
     const selected = sessionStorage.getItem(selectionKey());
     if (selected !== null && [...post.options].some(option => option.value === selected)) post.value = selected;
     await load();
@@ -133,7 +134,7 @@ async function listPosts() {
 
 // Allocate only when the author saves or attaches an image. Two tabs can start new posts at once.
 async function reserveNewPost() {
-  if (post.value !== 'new') return;
+  if (post.value !== 'new' && post.value !== newQuiz) return;
   const previous = draftKey();
   const { number } = await api('reserve');
   post.add(new Option(number + ' · 작성 중', number), 0);

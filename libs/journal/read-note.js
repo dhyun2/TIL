@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 import { postIdOf } from './post-folders.js';
+import { quizFormat } from './quiz.js';
 
 export const categories = parse(readFileSync(new URL('../../content/categories.yml', import.meta.url), 'utf8')).categories;
 export function validDay(day) {
@@ -9,7 +10,7 @@ export function validDay(day) {
 }
 export const fileExists = path => statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
 const hasText = value => typeof value === 'string' && Boolean(value.trim());
-const supported = ['title', 'summary', 'level', 'categories', 'tags', 'learning', 'example', 'review_thread'];
+const supported = ['title', 'summary', 'level', 'categories', 'tags', 'learning', 'format', 'example', 'review_thread'];
 
 function validateHeader(meta) {
   const errors = [];
@@ -27,6 +28,7 @@ function validateHeader(meta) {
   if ('tags' in meta && !(Array.isArray(meta.tags) && meta.tags.length <= 3 && meta.tags.every(hasText))) {
     errors.push('tags에는 비어 있지 않은 주제를 세 개까지 쓰세요.');
   }
+  if ('format' in meta && meta.format !== quizFormat) errors.push('format에는 fe-quiz를 쓰거나 생략하세요.');
   if ('example' in meta && typeof meta.example !== 'boolean') errors.push('example에는 true 또는 false를 쓰세요.');
   if ('learning' in meta && !(Array.isArray(meta.learning) && meta.learning.every(entry =>
     entry && Object.hasOwn(categories, entry.category) && hasText(entry.topic)))) {

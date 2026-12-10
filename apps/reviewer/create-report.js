@@ -1,4 +1,5 @@
 import { postIdOf } from '@til/journal/post-folders';
+import { quizMetadata } from '@til/journal/quiz';
 import { fileExists, readNote } from '@til/journal/notes';
 import { pullRequest, readEvent, topics } from './github.js';
 import { reviewNote, signature } from './gemini.js';
@@ -44,10 +45,11 @@ export async function createReport(event, pr = pullRequest(event.pull_request.nu
   let known = topics(existing);
   const cache = cachedReviews(chat.report);
   const entries = [];
-  for (const { file, author } of inputs) {
+  for (const { file, author, meta } of inputs) {
     const prior = cache[file.sha];
     const review = prior?.input === signature(author) ? prior : await generate(author, known);
-    const result = normalizeReview(review, known);
+    const normalized = normalizeReview(review, known);
+    const result = { ...normalized, ...quizMetadata(meta, normalized.categories, normalized.tags) };
     known = [...new Set([...known, ...result.tags])];
     entries.push({ file, result });
   }

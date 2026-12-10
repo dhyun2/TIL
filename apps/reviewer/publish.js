@@ -3,6 +3,7 @@ import { existsSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { reviewFields } from '@til/journal/review';
 import { readReview, writeReview } from '@til/journal/review-file';
 import { postIdOf } from '@til/journal/post-folders';
+import { quizMetadata } from '@til/journal/quiz';
 import { readNote } from '@til/journal/notes';
 import { github, pullRequest, readEvent, topics } from './github.js';
 import { reviewNote } from './gemini.js';
@@ -42,12 +43,12 @@ export async function publish(event, pr = pullRequest(event.pull_request.number)
     const previous = existsSync(output) ? readReview(readFileSync(output, 'utf8')) : null;
     if (previous?.source === sha && previous?.merge === merged.merge_commit_sha) continue;
 
-    const { author } = readNote(path, readFileSync(path, 'utf8'));
+    const { author, meta: noteMeta } = readNote(path, readFileSync(path, 'utf8'));
     const result = cache[sha] ?? await generate(author, knownTags ??= topics(pr.repoLabels()));
     const turns = chat.finish ? messages(chat, postId) : [];
     const meta = {
       source: sha, merge: merged.merge_commit_sha,
-      categories: result.categories, tags: result.tags,
+      ...quizMetadata(noteMeta, result.categories, result.tags),
       review_thread: [...(previous?.review_thread ?? []), ...turns],
     };
     writeFileSync(output, writeReview(meta, previous?.body || reportBody(result)));

@@ -3,9 +3,14 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { reservePost } from './post-folders.js';
 import { draft } from './draft.js';
+import { quizFormat } from './quiz.js';
+
+const args = process.argv.slice(2);
+const format = args[0] === '--fe-quiz' ? quizFormat : undefined;
+if (format) args.shift();
 
 async function readTitle() {
-  if (process.argv.length > 2) return process.argv.slice(2).join(' ').trim();
+  if (args.length) return args.join(' ').trim();
   if (!process.stdin.isTTY) return '';
   const input = createInterface({ input: process.stdin, output: process.stdout });
   try {
@@ -25,7 +30,7 @@ if (!title) {
   const number = reservePost(fileURLToPath(dayFolder));
   const folder = new URL(number + '/', dayFolder);
   await mkdir(new URL('assets/', folder));
-  await writeFile(new URL('title.md', folder), draft(title), { flag: 'wx' });
+  await writeFile(new URL('title.md', folder), draft(title, format), { flag: 'wx' });
   console.log('새 글을 만들었어요. 요약과 본문을 채워 주세요.');
   console.log('content/posts/' + day + '/' + number + '/title.md');
 }

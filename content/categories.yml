@@ -1,4 +1,7 @@
 categories:
+  fe-quiz:
+    label: FE Quiz
+    scope: 'format: fe-quiz로 명시한 프런트엔드 퀴즈. 기술 분야와 별도로 기록 형식을 표시한다.'
   web:
     label: HTML · 웹
     scope: HTML의 의미 구조와 접근성, 브라우저 동작, HTTP 요청·응답과 캐시 재사용 조건

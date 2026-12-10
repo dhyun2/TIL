@@ -2,6 +2,7 @@ import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { categories as taxonomy } from '@til/journal/notes';
 import { postIdOf } from '@til/journal/post-folders';
 import { readReview } from '@til/journal/review-file';
+import { quizMetadata } from '@til/journal/quiz';
 import { processor } from './markdown';
 import { sitePath } from './paths';
 
@@ -22,11 +23,14 @@ async function readNote([path, source]) {
   const sourceReview = reviews[path.replace(/title\.md$/, 'review.md')];
   const review = sourceReview ? readReview(sourceReview) : null;
   const report = review ? (await processor.render(review.body, options)).code : '';
+  const classification = quizMetadata(meta,
+    review?.categories ?? meta.categories ?? learning.map(entry => entry.category),
+    review?.tags ?? meta.tags ?? learning.map(entry => entry.topic));
   return {
     ...meta, id, day, url: sitePath('notes/' + id + '/'), body: rendered.code, report, review_thread: review?.review_thread ?? [],
     cover: rendered.metadata.frontmatter.cover,
-    areas: [...new Set(review?.categories ?? meta.categories ?? learning.map(entry => entry.category))],
-    tags: review?.tags ?? meta.tags ?? learning.map(entry => entry.topic),
+    areas: classification.categories,
+    tags: classification.tags,
   };
 }
 

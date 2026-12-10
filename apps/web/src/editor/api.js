@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { isPostNumber, postNumbers, reservePost } from '@til/journal/post-folders';
 import { draft } from '@til/journal/draft';
+import { quizFormat } from '@til/journal/quiz';
 import { readNote, fileExists, validDay } from '@til/journal/notes';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { processor } from '../lib/markdown';
@@ -49,8 +50,11 @@ export async function POST({ request, url, clientAddress }) {
   if (action === 'reserve') return Response.json({ number: reservePost(dayFolder) });
 
   const number = url.searchParams.get('number') || '';
-  if (number === 'new' && action === 'load') return Response.json({ source: draft(), revision: null });
-  if (number && !isPostNumber(number) && !(number === 'new' && action === 'preview')) return fail('글 번호를 확인해 주세요.');
+  const isNew = number === 'new' || number === 'new-' + quizFormat;
+  if (isNew && action === 'load') return Response.json({
+    source: draft('', number === 'new' ? undefined : quizFormat), revision: null,
+  });
+  if (number && !isPostNumber(number) && !(isNew && action === 'preview')) return fail('글 번호를 확인해 주세요.');
   const postId = number ? day + '/' + number : day;
   const relativePath = 'content/posts/' + postId + '/title.md';
   const path = resolve(repoRoot, relativePath);
