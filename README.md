@@ -5,6 +5,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-10 · [ESLint를 Rust로 다시 작성하는 건 어떨까요?](https://dhyun2.github.io/TIL/notes/2026-12-10/01/)
 - 2026-12-09 · [분산 메시지 큐](https://dhyun2.github.io/TIL/notes/2026-12-09/04/)
 - 2026-12-09 · [탭을 전환해도 타이머는 계속 돌아갈까?](https://dhyun2.github.io/TIL/notes/2026-12-09/03/)
 - 2026-12-09 · [localStorage 자동 저장이 입력을 늦추는 이유](https://dhyun2.github.io/TIL/notes/2026-12-09/02/)
