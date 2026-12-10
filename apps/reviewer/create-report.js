@@ -31,7 +31,7 @@ export async function createReport(event, pr = pullRequest(event.pull_request.nu
   const notes = files.filter(f => f.status !== 'removed' && postIdOf(f.filename));
   const readChat = () => conversation(pr.comments(), event.repository.owner.id, []);
   const chat = readChat();
-  if (chat.finish) return;
+  if (chat.report && chat.finish) return;
   const current = pr.issueLabels().filter(name => /^(분야|주제)\//.test(name));
   if (!notes.length && !chat.report && !current.length) return;
 

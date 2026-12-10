@@ -7,7 +7,7 @@ import { quizMetadata } from '@til/journal/quiz';
 import { readNote } from '@til/journal/notes';
 import { github, pullRequest, readEvent, topics } from './github.js';
 import { reviewNote } from './gemini.js';
-import { conversation, messages } from './conversation.js';
+import { conversation, archivedMessages, mergeReviewTurns } from './conversation.js';
 import { cachedReviews, escape } from './report.js';
 
 const treeEntry = (ref, path) => execFileSync('git', ['ls-tree', ref, '--', path], { encoding: 'utf8' }).trim();
@@ -41,15 +41,23 @@ export async function publish(event, pr = pullRequest(event.pull_request.number)
     const output = path.replace(/title\.md$/, 'review.md');
     if (lstatSync(output, { throwIfNoEntry: false })?.isSymbolicLink()) throw Error('review.md는 일반 파일이어야 합니다.');
     const previous = existsSync(output) ? readReview(readFileSync(output, 'utf8')) : null;
-    if (previous?.source === sha && previous?.merge === merged.merge_commit_sha) continue;
+    const savedTurns = previous?.review_thread ?? [];
+    const archived = archivedMessages(chat, postId);
+    if (previous?.source === sha && previous?.merge === merged.merge_commit_sha) {
+      const turns = mergeReviewTurns(savedTurns, archived);
+      if (turns.length !== savedTurns.length) {
+        const { body, ...meta } = previous;
+        writeFileSync(output, writeReview({ ...meta, review_thread: turns }, body));
+      }
+      continue;
+    }
 
     const { author, meta: noteMeta } = readNote(path, readFileSync(path, 'utf8'));
     const result = cache[sha] ?? await generate(author, knownTags ??= topics(pr.repoLabels()));
-    const turns = chat.finish ? messages(chat, postId) : [];
     const meta = {
       source: sha, merge: merged.merge_commit_sha,
       ...quizMetadata(noteMeta, result.categories, result.tags),
-      review_thread: [...(previous?.review_thread ?? []), ...turns],
+      review_thread: [...savedTurns, ...archived],
     };
     writeFileSync(output, writeReview(meta, previous?.body || reportBody(result)));
 

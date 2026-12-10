@@ -26,7 +26,13 @@ export async function reply(event, pr = pullRequest(event.issue.number), generat
     const chat = readChat();
     if (!chat.report) return;
     if (chat.finish) {
-      if (!chat.confirmed) pr.comment('<!-- til:finished ' + chat.finish + ' -->\n\n학습 대화를 마쳤어요. 병합하면 대화를 해당 글에 저장해요.');
+      if (!chat.confirmed) {
+        const final = chat.archive.find(command => command.id === chat.finish);
+        const hint = final?.text && !final.postId
+          ? '\n\n마무리 글을 저장하려면 `/마무리 ' + postIds[0] + ' 마지막 메모`처럼 글 경로를 붙여 다시 남겨 주세요.'
+          : '';
+        pr.comment('<!-- til:finished ' + chat.finish + ' -->\n\n학습 대화를 마쳤어요. 병합하면 마무리 메모와 대화를 해당 글에 저장해요.' + hint);
+      }
       return;
     }
     const request = chat.requests.find(r => !r.answer && !r.hinted);
