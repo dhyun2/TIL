@@ -5,6 +5,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-11 · [React 컴포넌트와 Hooks](https://dhyun2.github.io/TIL/notes/2026-12-11/01/)
 - 2026-12-10 · [검색 시스템 설계](https://dhyun2.github.io/TIL/notes/2026-12-10/03/)
 - 2026-12-10 · [JavaScript 이벤트 루프](https://dhyun2.github.io/TIL/notes/2026-12-10/02/)
 - 2026-12-10 · [ESLint를 Rust로 다시 작성하는 건 어떨까요?](https://dhyun2.github.io/TIL/notes/2026-12-10/01/)
