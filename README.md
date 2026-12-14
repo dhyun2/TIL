@@ -5,6 +5,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-14 · [Next.js App Router 첫 화면](https://dhyun2.github.io/TIL/notes/2026-12-14/01/)
 - 2026-12-11 · [공통 모달 아키텍처 설계](https://dhyun2.github.io/TIL/notes/2026-12-11/02/)
 - 2026-12-11 · [React 컴포넌트와 Hooks](https://dhyun2.github.io/TIL/notes/2026-12-11/01/)
 - 2026-12-10 · [검색 시스템 설계](https://dhyun2.github.io/TIL/notes/2026-12-10/03/)
