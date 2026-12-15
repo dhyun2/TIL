@@ -1,0 +1,41 @@
+---
+// #region 공부 기록 목록
+import Layout from '../components/Layout.astro';
+import { notes } from '../content/notes';
+import { repository } from '../content/paths';
+import ArchiveToolbar from '../features/records/ArchiveToolbar.astro';
+import LatestNote from '../features/records/LatestNote.astro';
+import MonthlyArchive from '../features/records/MonthlyArchive.astro';
+import StudyCalendar from '../features/records/StudyCalendar.astro';
+// #endregion
+---
+
+<Layout current="records">
+  <header class="page-heading">
+    <h1>공부 기록</h1>
+  </header>
+  {notes[0] && <LatestNote note={notes[0]} />}
+  <StudyCalendar notes={notes} />
+  <section id="notes" class="archive" aria-labelledby="archive-title">
+    <ArchiveToolbar />
+    <MonthlyArchive />
+    {notes.length === 0 && (
+      <section class="empty" data-records-empty>
+        <div>
+          <h2>아직 공부 기록이 없어요</h2>
+          <p>GitHub에 Markdown 기록이 추가되면 여기에 표시돼요.</p>
+          <a href={repository + '/blob/main/docs/writing.md#오늘-기록-쓰기'}>기록 형식 보기 ↗</a>
+        </div>
+      </section>
+    )}
+    <div class="empty" data-filter-empty hidden>
+      <div>
+        <h2>조건에 맞는 기록이 없어요</h2>
+        <p>검색어를 바꾸거나 전체 분야에서 찾아보세요.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+<script>
+  import '../features/records/filters.ts';
+</script>

@@ -1,0 +1,47 @@
+/* #region 패널과 목록 공통 속성 */
+.surface {
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+}
+.section-heading {
+  margin-bottom: 10px;
+}
+.section-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.panel-heading {
+  min-height: 58px;
+  gap: 12px;
+  margin-inline: var(--panel-pad);
+  border-bottom: 1px solid var(--rule);
+}
+.panel-heading :is(h2, h3) {
+  margin: 0;
+  padding-block: 12px;
+  font-size: 1.125rem;
+  font-weight: 680;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.count,
+time {
+  color: var(--subtle);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.archive-list,
+.note-list,
+.topics,
+.category-list,
+.review-thread {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* #endregion */

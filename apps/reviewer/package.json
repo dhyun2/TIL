@@ -1,0 +1,8 @@
+{
+  "name": "@til/reviewer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@til/journal": "workspace:*"
+  }
+}

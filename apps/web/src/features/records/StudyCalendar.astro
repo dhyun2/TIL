@@ -1,0 +1,73 @@
+---
+import { seoulDay } from '@til/journal/dates';
+import type { Note } from '../../content/notes';
+import { sitePath } from '../../content/paths';
+import { calendar } from './calendar';
+import './calendar.css';
+
+// #region 학습 달력
+/** 학습 달력에 필요한 입력값이다. */
+interface Props {
+  notes: Note[];
+}
+
+const { notes } = Astro.props;
+
+const today = seoulDay(new Date());
+const { weeks, count } = calendar(notes, today);
+// #endregion
+---
+
+<section class="calendar" aria-labelledby="calendar-title">
+  <header>
+    <h2 id="calendar-title">학습 잔디</h2>
+    <p>
+      최근 52주 <span>·</span> <strong>{count}일</strong> 기록
+    </p>
+  </header>
+  <div class="plot" aria-label={'학습 기록 달력, ' + today + ' 기준'}>
+    <div class="axes" aria-hidden="true">
+      <i></i>
+      {['', '월', '', '수', '', '금', ''].map((label) => (
+        <small>{label}</small>
+      ))}
+    </div>
+    {weeks.map((week) => {
+      const monthStart = week.find((cell) => cell.date.getUTCDate() === 1 && !cell.future);
+      return (
+        <div class="week">
+          <small class="month-label">{monthStart && monthStart.date.getUTCMonth() + 1 + '월'}</small>
+          {week.map(({ day, entries, future }) =>
+            entries && !future ? (
+              <a
+                class="day marked"
+                href={sitePath() + '?day=' + day + '#notes'}
+                data-calendar-day={day}
+                data-level={Math.min(entries.length, 5)}
+                title={day + ' · ' + entries.length + '편'}
+                aria-label={day + ' 기록 ' + entries.length + '편 보기'}
+              ></a>
+            ) : (
+              <span
+                class:list={['day', { future, today: day === today }]}
+                aria-hidden="true"
+                title={future ? undefined : day}
+              ></span>
+            ),
+          )}
+        </div>
+      );
+    })}
+  </div>
+  <footer>
+    <span class="mobile-range">최근 16주 표시</span>
+    <span class="scale" aria-label="하루 기록 수">
+      {['0편', '1편', '2편', '3편', '4편', '5편 이상'].map((label, level) => (
+        <span>
+          <b data-level={level}></b>
+          {label}
+        </span>
+      ))}
+    </span>
+  </footer>
+</section>

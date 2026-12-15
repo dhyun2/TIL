@@ -1,0 +1,62 @@
+/* #region 기본 레이아웃 */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.inner {
+  width: min(calc(100% - 64px), 66rem);
+  margin-inline: auto;
+}
+main {
+  padding-block: clamp(28px, 4vw, 49px) 80px;
+}
+.page-heading {
+  margin-bottom: 22px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.page-heading p {
+  margin: 8px 0 0;
+  color: var(--subtle);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 680px) {
+  .inner {
+    width: calc(100% - 32px);
+  }
+}
+/* #endregion */

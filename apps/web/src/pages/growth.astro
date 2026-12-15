@@ -1,0 +1,67 @@
+---
+import Layout from '../components/Layout.astro';
+import { areas, notes } from '../content/notes';
+import RecentNotes from '../features/growth/RecentNotes.astro';
+
+// #region 학습 현황
+const rankedAreas = [
+  { key: 'all', label: '전체', notes },
+  ...areas.toSorted((a, b) => b.notes.length - a.notes.length),
+];
+const [initialArea] = rankedAreas;
+// #endregion
+---
+
+<Layout title="학습 현황" current="growth">
+  <header class="page-heading">
+    <h1>학습 현황</h1>
+    <p>
+      {areas.filter((area) => area.notes.length).length}개 분야에 기록 {notes.length}편
+    </p>
+  </header>
+  <noscript>
+    <style is:inline>
+      .category-browser {
+        display: none;
+      }
+      .growth-grid {
+        display: block;
+      }
+      .recent [data-preview-panel][hidden] {
+        display: block !important;
+      }
+    </style>
+  </noscript>
+  <div class="growth-grid">
+    <section class="category-browser" aria-labelledby="areas-title">
+      <div class="section-heading">
+        <h2 id="areas-title">분야별 기록</h2>
+      </div>
+      <ul class="category-list surface" data-category-list role="list">
+        {rankedAreas.map(({ key, label, notes }) => (
+          <li class="category-row">
+            <label class="category-choice">
+              <input
+                class="sr-only"
+                type="radio"
+                name="preview-category"
+                value={key}
+                checked={key === initialArea?.key}
+                aria-controls={'preview-' + key}
+              />
+              <strong>{label}</strong>
+              <span class="count" aria-hidden="true">
+                {notes.length > 100 ? '100+' : notes.length}
+              </span>
+              <span class="sr-only">기록 {notes.length}편</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <RecentNotes rankedAreas={rankedAreas} />
+  </div>
+</Layout>
+<script>
+  import '../features/growth/select.ts';
+</script>

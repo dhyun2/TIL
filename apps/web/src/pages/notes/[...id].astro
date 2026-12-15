@@ -1,0 +1,53 @@
+---
+import Layout from '../../components/Layout.astro';
+import Topics from '../../components/Topics.astro';
+import type { Note } from '../../content/notes';
+import { notes } from '../../content/notes';
+import { sitePath } from '../../content/paths';
+import LearningReview from '../../features/reader/LearningReview.astro';
+
+// #region 글 상세 페이지
+/** 글 상세 페이지에 필요한 입력값이다. */
+interface Props {
+  note: Note;
+}
+
+/** 원문의 날짜와 번호에 맞춰 글마다 상세 페이지를 생성한다. */
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const [year, month, day] = note.day.split('-');
+// #endregion
+---
+
+<Layout title={note.title} description={note.summary}>
+  <article class="note-page">
+    <a class="back" href={sitePath() + '#notes'}>
+      ← 기록 목록
+    </a>
+    <header class="note-header">
+      <time datetime={note.day}>
+        {year}년 {month}월 {day}일
+      </time>
+      {note.example && <span class="example-label">예시 학습 기록</span>}
+      <h1>{note.title}</h1>
+      <p>{note.summary}</p>
+      <Topics areas={note.areas} />
+      {note.level && <span class="note-level">난이도 · {note.level}</span>}
+    </header>
+    <details class="note-outline" hidden>
+      <summary>이 글의 목차</summary>
+      <nav aria-label="이 글의 목차">
+        <ul></ul>
+      </nav>
+    </details>
+    <div class="note-content">
+      <div class="note-body prose" set:html={note.body} />
+      <LearningReview note={note} />
+    </div>
+  </article>
+</Layout>
+<script>
+  import '../../features/reader/outline.ts';
+</script>

@@ -1,0 +1,40 @@
+---
+// #region 검색과 분야 선택
+import { categories, notes } from '../../content/notes';
+import { sitePath } from '../../content/paths';
+// #endregion
+---
+
+<div class="archive-toolbar flex flex-wrap items-center justify-between">
+  <div class="archive-heading flex flex-wrap items-center">
+    <h2 id="archive-title">모든 기록</h2>
+    <span class="count" data-filter-status role="status">
+      {notes.length}편
+    </span>
+    <a class="archive-reset" data-reset-day href={sitePath() + '#notes'} hidden>
+      모든 기록 보기
+    </a>
+  </div>
+  {notes.length > 0 && (
+    <form
+      class="filters flex flex-wrap items-center"
+      data-record-filters
+      role="search"
+      aria-label="공부 기록 검색"
+    >
+      <label class="search-field">
+        <span class="sr-only">제목, 요약, 주제 검색</span>
+        <input type="search" name="q" placeholder="기록 검색" />
+      </label>
+      <label class="category-field">
+        <span class="sr-only">분야</span>
+        <select name="category">
+          <option value="">전체 분야</option>
+          {categories.map(({ key, label }) => (
+            <option value={key}>{label}</option>
+          ))}
+        </select>
+      </label>
+    </form>
+  )}
+</div>

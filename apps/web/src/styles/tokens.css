@@ -1,0 +1,32 @@
+/* #region 공통 색상과 치수 */
+:root {
+  color-scheme: light;
+  --canvas: #f8f8fc;
+  --surface: #fff;
+  --ink: #1c2336;
+  --subtle: #535b70;
+  --rule: #e5e7f1;
+  --outline: #7c8398;
+  --control: #f0f1f8;
+  --hover: #f3f4fa;
+  --selected: #e5eafa;
+  --accent: #334b9a;
+  --panel-radius: 20px;
+  --control-radius: 12px;
+  --panel-pad: 20px;
+  font-family:
+    'Pretendard Variable',
+    -apple-system,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+@media (max-width: 680px) {
+  :root {
+    --panel-pad: 14px;
+  }
+}
+/* #endregion */

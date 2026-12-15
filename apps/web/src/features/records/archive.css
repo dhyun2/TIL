@@ -1,0 +1,144 @@
+/* #region 기록 검색과 목록 */
+.archive {
+  margin-top: clamp(28px, 5vw, 54px);
+  scroll-margin-top: 20px;
+}
+.archive:target {
+  margin-top: 0;
+}
+.archive-toolbar {
+  gap: 12px 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--rule);
+}
+.archive-heading {
+  gap: 4px 10px;
+}
+.archive-reset {
+  font-size: 0.8125rem;
+}
+.archive-heading h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.filters {
+  gap: 8px;
+}
+.filters label {
+  position: relative;
+  min-width: 0;
+}
+.filters :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.filters input {
+  width: clamp(9rem, 20vw, 15rem);
+  padding-inline-start: 35px;
+}
+.filters input::placeholder {
+  color: var(--subtle);
+}
+.search-field::before {
+  position: absolute;
+  top: 14px;
+  left: 13px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--subtle);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+.search-field::after {
+  position: absolute;
+  top: 25px;
+  left: 23px;
+  width: 5px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--subtle);
+  transform: rotate(45deg);
+  content: '';
+  pointer-events: none;
+}
+.category-field select {
+  min-width: 8.2rem;
+  padding-inline-end: 29px;
+  appearance: none;
+  cursor: pointer;
+}
+.category-field::after {
+  position: absolute;
+  top: 17px;
+  right: 13px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--subtle);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: '';
+  pointer-events: none;
+}
+.empty {
+  margin-top: 16px;
+  padding: 20px var(--panel-pad);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+}
+.empty h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.empty p {
+  margin: 8px 0 0;
+  color: var(--subtle);
+}
+.empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.month {
+  margin-top: 22px;
+}
+.month + .month {
+  margin-top: 28px;
+}
+.month-heading {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.month-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 680px) {
+  .filters {
+    width: 100%;
+  }
+  .search-field {
+    flex: 1 1 7rem;
+  }
+  .filters input {
+    width: 100%;
+  }
+  .category-field select {
+    min-width: 0;
+  }
+}
+/* #endregion */

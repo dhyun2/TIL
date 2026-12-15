@@ -1,0 +1,103 @@
+/* #region Markdown 본문 */
+.prose {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.note-body {
+  padding-top: 24px;
+  font-size: 1.0625rem;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose :is(h2, h3) {
+  margin: 1.45em 0 0.42em;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.prose h2 {
+  font-size: 1.375rem;
+}
+.prose h3 {
+  font-size: 1.125rem;
+}
+.prose :is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+.note-page :is(code, pre, kbd) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.note-page :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid #dee1ed;
+  border-radius: 5px;
+  background: #eff0f7;
+  color: #453d70;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose pre {
+  max-width: 100%;
+  margin: 1.2em 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: var(--control-radius);
+  background: #22283a;
+  color: #e4e8f4;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.prose pre code {
+  font: inherit;
+}
+.prose .highlight :is(.c, .c1, .cm, .cp, .cs, .ch) {
+  color: #a8b2c7;
+  font-style: italic;
+}
+.prose .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+  color: #cbb8ff;
+}
+.prose .highlight :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl) {
+  color: #f1cc9e;
+}
+.prose .highlight :is(.m, .mi, .mf, .mh, .mo, .mb, .il, .no) {
+  color: #efafb9;
+}
+.prose .highlight :is(.nb, .nc, .nd, .nf, .nt, .na, .nl) {
+  color: #accfff;
+}
+.prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 12px;
+  border-left: 2px solid var(--outline);
+  color: var(--subtle);
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose td,
+.prose th {
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+}
+/* #endregion */

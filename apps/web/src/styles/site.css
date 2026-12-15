@@ -1,0 +1,18 @@
+/* #region 공통 스타일과 기능별 스타일 적용 순서 */
+@import 'tailwindcss/utilities.css' source(none);
+@import './tokens.css';
+@import './layout.css';
+@import './navigation.css';
+@import '../features/records/latest.css';
+@import '../features/records/archive.css';
+@import './panels.css';
+@import './cards.css';
+@import './summary.css';
+@import '../features/growth/rows.css';
+@import '../features/growth/growth.css';
+@import '../features/reader/outline.css';
+@import '../features/reader/header.css';
+@import './prose.css';
+@import '../features/reader/review.css';
+@source '../**/*.astro';
+/* #endregion */
