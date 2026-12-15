@@ -1,0 +1,92 @@
+/* #region 본문 목차 */
+.note-page {
+  max-width: 43rem;
+  margin-inline: auto;
+}
+.note-content {
+  min-width: 0;
+}
+.note-outline {
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+.note-outline summary {
+  padding-block: 4px;
+  color: var(--subtle);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.note-outline summary::marker {
+  color: var(--outline);
+}
+.note-outline ul {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+.note-outline a {
+  display: block;
+  padding: 6px 10px;
+  border-inline-start: 2px solid var(--rule);
+  color: var(--subtle);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.note-outline .outline-subheading a {
+  padding-inline-start: 22px;
+  font-size: 0.8125rem;
+}
+.note-outline a:hover {
+  color: var(--accent);
+  background: var(--hover);
+}
+.note-outline a[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+.note-content :is(h2, h3) {
+  scroll-margin-block-start: 24px;
+}
+
+@media (min-width: 60rem) {
+  .note-page:has(.note-outline:not([hidden])) {
+    display: grid;
+    max-width: 59rem;
+    grid-template-columns: minmax(0, 43rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .note-page > :is(.back, .note-header) {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .note-page > .note-header {
+    justify-self: stretch;
+  }
+  .note-content {
+    grid-area: 3 / 1;
+  }
+  .note-outline {
+    position: sticky;
+    top: 24px;
+    grid-area: 3 / 2;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin-top: 24px;
+    padding: 0 4px 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .note-outline summary {
+    margin-bottom: 8px;
+  }
+}
+/* #endregion */

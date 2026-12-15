@@ -49,7 +49,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --quiet origin refs/heads/main
             git switch --detach FETCH_HEAD
-            node apps/reviewer/publish.js
+            node apps/reviewer/workflows/publish.ts
             pnpm index:notes
             pnpm lint:notes
             git add -- README.md

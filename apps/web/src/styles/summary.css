@@ -1,0 +1,49 @@
+/* #region 기록 요약과 분야 표시 */
+.note-row-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.note-row-copy p {
+  margin: 4px 0 0;
+  color: var(--subtle);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.chevron {
+  display: block;
+  width: 6px;
+  height: 6px;
+  justify-self: end;
+  align-self: center;
+  margin-inline-end: 2px;
+  border: solid var(--outline);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.example-label {
+  display: inline-block;
+  margin-inline-start: 5px;
+  color: var(--subtle);
+  font-size: 0.8125rem;
+  font-weight: 520;
+  white-space: nowrap;
+}
+.topics {
+  gap: 5px;
+  margin-top: 8px;
+}
+.topics > * {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--subtle);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+/* #endregion */

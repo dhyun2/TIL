@@ -1,8 +1,20 @@
 ---
+import type { Note } from '../content/notes';
+
+// #region 기록 요약
+/** 기록 요약에 필요한 입력값이다. */
+interface Props {
+  note: Note;
+}
 const { note } = Astro.props;
+// #endregion
 ---
+
 <div class="note-row-meta">
   <time datetime={note.day}>{note.day.slice(5).replace('-', '.')}</time>
   {note.example && <span class="example-label">예시</span>}
 </div>
-<div class="note-row-copy"><h4 class="note-row-title">{note.title}</h4><p>{note.summary}</p></div>
+<div class="note-row-copy">
+  <h4 class="note-row-title">{note.title}</h4>
+  <p>{note.summary}</p>
+</div>

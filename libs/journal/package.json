@@ -3,14 +3,21 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./post-folders": "./post-folders.js",
-    "./notes": "./read-note.js",
-    "./review": "./review.js",
-    "./review-file": "./review-file.js",
-    "./draft": "./draft.js",
-    "./quiz": "./quiz.js"
+    "./post-folders": "./storage/post-folders.ts",
+    "./notes": "./storage/read-note.ts",
+    "./review": "./reviews/fields.ts",
+    "./review-file": "./reviews/markdown.ts",
+    "./draft": "./notes/draft.ts",
+    "./site": "./config/site.ts",
+    "./quiz": "./notes/quiz.ts",
+    "./post-id": "./notes/post-id.ts",
+    "./schema": "./notes/schema.ts",
+    "./categories": "./config/categories.ts",
+    "./dates": "./notes/dates.ts",
+    "./taxonomy": "./notes/taxonomy.ts"
   },
   "dependencies": {
-    "yaml": "2.9.1"
+    "yaml": "2.9.1",
+    "zod": "3.25.76"
   }
 }

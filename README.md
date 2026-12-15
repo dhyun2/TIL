@@ -1,6 +1,10 @@
 # [TIL · 공부 일지 바로가기 ↗](https://dhyun2.github.io/TIL/)
 
-프론트엔드를 공부하며 직접 확인한 내용을 기록합니다. [분야별로 둘러보기](https://dhyun2.github.io/TIL/growth/)
+공부한 내용과 직접 풀어 본 퀴즈를 기록합니다. [분야별로 둘러보기](https://dhyun2.github.io/TIL/growth/)
+
+[처음 설정하기](가이드.md) · [일반 글](docs/daily.md) · [Quiz](docs/quiz.md) · [작성과 리뷰](docs/writing.md) · [코드 구조와 리뷰 설정](docs/architecture/ARCHITECTURE.md)
+
+개인 글 없이 시작하려면 Node.js 24와 pnpm 10.32.1에서 `pnpm starter ../my-til octocat/my-til`을 실행하세요. 마지막 인자는 본인의 GitHub 계정과 저장소 이름으로 바꿔 주세요.
 
 ## 공부 기록
 

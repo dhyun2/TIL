@@ -45,13 +45,15 @@ level: 표준 # 기초 / 표준 / 전문
 If-None-Match가 들어갔고 응답은 304였다. 요청은 발생했지만 본문 전송은 줄었다.
 ```
 
-### FE Quiz 쓰기
+### Quiz 쓰기
 
-채팅으로 작성 보조를 요청할 때 `FE quiz` 또는 `fe퀴즈`라고 쓰고 문제를 전달한다. 로컬 **글쓰기**에서는 **새 FE Quiz 쓰기**를 선택하거나 `pnpm new --fe-quiz "JavaScript 이벤트 루프"`로 새 글을 만든다.
+채팅으로 작성 보조를 요청할 때 `quiz` 또는 `퀴즈`라고 쓰고 문제를 전달한다. 로컬 **글쓰기**에서는 **새 Quiz 쓰기**를 선택하거나 `pnpm new --quiz "JavaScript 이벤트 루프"`로 새 글을 만든다.
 
-[FE Quiz 템플릿](fe-quiz.md)처럼 `## Q1. 문제 제목` 아래에 문제와 코드 블록을 넣고, 바로 밑의 `### 내 답변`에 자기 답과 이유를 적는다. 문제가 여러 개면 Q2, Q3에도 같은 구조를 반복한다. 예시 템플릿은 답변을 채우기 전까지 공개 기록에 포함되지 않는다.
+[Quiz 템플릿](quiz.md)처럼 `## Q1. 문제 제목` 아래에 문제와 필요한 코드 블록을 넣고, 바로 밑의 `### 내 답변`에 자기 답과 이유를 적는다. 문제가 여러 개면 Q2, Q3에도 같은 구조를 반복한다. 답변이 비어 있어도 문제 본문이 있으면 게시될 수 있으므로 PR 전에 확인한다.
 
-`format: fe-quiz`가 있으면 **FE Quiz** 분야와 **quiz** 태그가 자동으로 붙는다. 기술 분야와 관련 주제 태그는 기존처럼 PR에서 생성되고, 리뷰 형식도 일반 기록과 같다.
+`format: quiz`가 있으면 **Quiz** 분야와 **quiz** 태그가 자동으로 붙는다. 기술 분야와 관련 주제 태그는 기존처럼 PR에서 생성되고, 리뷰 형식도 일반 기록과 같다.
+
+[분야와 태그 설정 예시](../가이드.md#3-분야와-태그-정하기)에서 새 분야 등록과 주제 라벨 사용법을 확인한다.
 
 ### 글에 사진 넣기
 
@@ -92,7 +94,7 @@ Mermaid와 수식은 별도의 렌더러를 사용하지 않는다.
 | 상단 YAML | `---`로 여닫고 `title`, `summary`에 비어 있지 않은 문자열 작성 |
 | 본문 | 제목·표지·안내 주석 외에 공부한 내용이 한 줄 이상 필요 |
 | 첫 문단 표지 | 사진 설명과 HTTPS 주소 또는 실제로 존재하는 `./assets/` 파일 경로 |
-| 선택 필드 | FE Quiz는 `format: fe-quiz`. `example`은 불리언. `review_thread`는 `role`과 `text`를 가진 배열. 기존 글의 `learning`은 등록된 `category`와 `topic`을 가진 배열 |
+| 선택 필드 | Quiz는 `format: quiz`. `example`은 불리언. `review_thread`는 `role`과 `text`를 가진 배열. 기존 글의 `learning`은 등록된 `category`와 `topic`을 가진 배열 |
 
 전체 검사와 글 하나 검사는 각각 아래처럼 실행한다. 오류 메시지에 파일명과 고칠 항목이 표시된다. PR의 Checks 탭에서 **TIL Markdown lint** 결과를 확인한다. `main`에 반영되어 Pages 배포가 실행되면 리뷰와 목차를 반영한 뒤 같은 명령으로 최종 검사한다.
 
@@ -111,7 +113,7 @@ pnpm lint:notes content/posts/2026-11-18/01/title.md
 | 병합 | 병합된 파일과 PR에서 검토한 파일이 일치하면 같은 결과를 재사용한다. 병합 충돌 해결 등으로 내용이 달라졌거나 완료된 리뷰가 없으면 병합된 글로 리뷰한다. Actions가 글과 같은 폴더의 `review.md`에 분류, 태그와 첫 리뷰를 저장하고 Pages를 갱신한다. |
 | 사이트 | 생성된 분야로 기록을 집계하고 주제 태그로 검색한다. 상세 화면에 첫 리포트를 표시한다. 여러 분야에 해당하는 글도 전체 기록에서는 한 편이다. |
 
-**한 번만 설정** — [Google AI Studio](https://aistudio.google.com/api-keys)에서 Gemini API 키를 발급하고 [저장소 Actions secrets](https://github.com/dhyun2/TIL/settings/secrets/actions/new)에 `GEMINI_API_KEY`로 등록한다. GitHub 작업에는 Actions 기본 토큰을 쓴다. 게시 작업은 `main`에 결과 파일을 커밋할 수 있는 권한과 GitHub Actions 방식의 Pages 배포를 사용한다. 학습 대화는 개인 저장소 소유자의 PR 댓글에서 동작한다. `main`에 글을 직접 올리면 린트, 목차 갱신, 사이트 배포가 실행된다. 무료 티어 조건과 한도는 [Google 요금표](https://ai.google.dev/gemini-api/docs/pricing)에서 확인할 수 있다.
+처음 설정할 때는 [가이드](../가이드.md)를 따른다. `main`에 직접 올린 글은 목차와 사이트에 반영되며 PR 리뷰는 생략된다.
 
 ### PR에서 대화 마무리하기
 
@@ -145,19 +147,21 @@ flowchart TD
 
 | 위치 | 역할 |
 | --- | --- |
-| `docs/daily.md`, `content/posts/` | 작성 양식과 날짜별 원문 |
-| `libs/journal/read-note.js` | 로컬과 CI에서 공유하는 Markdown 검사 |
+| `docs/daily.md`, `docs/quiz.md`, `content/posts/` | 작성 양식과 날짜별 원문 |
+| `libs/journal/storage/read-note.ts` | 로컬과 CI에서 공유하는 Markdown 검사 |
 | `content/categories.yml`, `docs/study-review.md` | 분야 이름과 범위, 태그·리뷰 판단 기준 |
 | `.github/workflows/`, `apps/reviewer/` | PR 검사와 리뷰, 병합한 결과 게시 |
-| `src/`, `astro.config.mjs` | [뷰어 구조와 로컬 실행](viewer.md) |
+| `apps/web/src/`, `apps/web/astro.config.ts` | [뷰어 구조와 로컬 실행](viewer.md) |
 
 
 ### 자동화 코드를 찾을 때
 
-| GitHub에서 일어난 일 | 실행되는 JavaScript |
+[코드 구조와 변경 안내](architecture/ARCHITECTURE.md)에서 리뷰 필드, 라벨, 프롬프트와 모델 설정 위치를 확인한다.
+
+| GitHub에서 일어난 일 | 실행되는 TypeScript |
 | --- | --- |
-| PR에 글을 올리거나 수정함 | [create-report.js](../apps/reviewer/create-report.js)에서 글을 검사하고 첫 리뷰와 라벨을 갱신한다. |
-| 작성자가 `/답변`, `/마무리` 댓글을 남김 | [reply.js](../apps/reviewer/reply.js)에서 글별 대화에 답하거나 종료를 확인한다. |
-| PR을 병합함 | [publish.js](../apps/reviewer/publish.js)에서 리뷰 결과와 마무리된 대화를 저장한다. |
+| PR에 글을 올리거나 수정함 | [create-report.ts](../apps/reviewer/workflows/create-report.ts)에서 글을 검사하고 첫 리뷰와 라벨을 갱신한다. |
+| 작성자가 `/답변`, `/마무리` 댓글을 남김 | [reply.ts](../apps/reviewer/workflows/reply.ts)에서 글별 대화에 답하거나 종료를 확인한다. |
+| PR을 병합함 | [publish.ts](../apps/reviewer/workflows/publish.ts)에서 리뷰 결과와 마무리된 대화를 저장한다. |
 
 리뷰 기준은 [study-review.md](study-review.md), 분야 이름은 [categories.yml](../content/categories.yml)에서 수정한다. 모델을 변경하려면 저장소 Actions 변수 `GEMINI_MODEL`에 사용할 모델 ID를 설정한다.

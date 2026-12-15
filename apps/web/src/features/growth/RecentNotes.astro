@@ -1,0 +1,56 @@
+---
+import NoteSummary from '../../components/NoteSummary.astro';
+import type { Note } from '../../content/notes';
+import { sitePath } from '../../content/paths';
+
+// #region 분야별 최근 글
+/** 분야별 최근 글에 필요한 입력값이다. */
+interface Props {
+  rankedAreas: { key: string; label: string; notes: Note[] }[];
+}
+const { rankedAreas } = Astro.props;
+const [initialArea] = rankedAreas;
+// #endregion
+---
+
+<section class="recent" id="recent-preview" aria-labelledby="recent-title">
+  <div class="section-heading">
+    <h2 id="recent-title">최근 기록</h2>
+  </div>
+  {rankedAreas.map(({ key, label, notes }) => (
+    <div
+      class="preview surface"
+      id={'preview-' + key}
+      data-preview-panel={key}
+      hidden={key !== initialArea?.key}
+    >
+      <div class="panel-heading flex items-center justify-between">
+        <h3>{label}</h3>
+        {notes.length > 0 && (
+          <a
+            class="preview-all"
+            aria-label={label + ' 기록 전체 보기'}
+            href={sitePath() + (key === 'all' ? '' : '?category=' + key) + '#notes'}
+          >
+            전체 보기<span class="chevron" aria-hidden="true"></span>
+          </a>
+        )}
+      </div>
+      {notes.length ? (
+        <ul class="note-list" role="list">
+          {notes.slice(0, 4).map((note) => (
+            <li>
+              <a class="note-row" href={note.url}>
+                <NoteSummary note={note} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="panel-empty">
+          {key === 'all' ? '아직 공부 기록이 없어요.' : '이 분야의 기록이 아직 없어요.'}
+        </p>
+      )}
+    </div>
+  ))}
+</section>

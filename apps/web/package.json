@@ -5,11 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "6.3.11",
+    "@tailwindcss/vite": "^4.3.5",
     "@til/journal": "workspace:*",
     "astro": "5.18.2",
-    "@astrojs/markdown-remark": "6.3.11"
+    "tailwindcss": "^4.3.5"
   }
 }

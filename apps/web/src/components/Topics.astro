@@ -1,5 +1,21 @@
 ---
-import { categories } from '../lib/notes';
-const labels = Astro.props.areas.map(key => categories.find(area => area.key === key)?.label).filter(Boolean);
+import { categories } from '../content/notes';
+
+// #region 분야 이름 표시
+/** 분야 이름 표시에 필요한 입력값이다. */
+interface Props {
+  areas: string[];
+}
+const labels = Astro.props.areas
+  .map((key) => categories.find((area) => area.key === key)?.label)
+  .filter(Boolean);
+// #endregion
 ---
-{labels.length > 0 && <ul class="topics" aria-label="학습 분야">{labels.map(label => <li>{label}</li>)}</ul>}
+
+{labels.length > 0 && (
+  <ul class="topics flex flex-wrap" aria-label="학습 분야">
+    {labels.map((label) => (
+      <li>{label}</li>
+    ))}
+  </ul>
+)}

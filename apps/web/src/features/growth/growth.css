@@ -1,0 +1,54 @@
+/* #region 분야 선택 */
+.growth-grid {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.68fr) minmax(0, 1.42fr);
+  gap: 24px;
+  align-items: start;
+}
+.category-choice {
+  position: relative;
+  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 48px;
+  padding-block: 8px;
+}
+.category-choice strong {
+  font-size: 0.9375rem;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.category-choice:has(:checked) {
+  background: var(--selected);
+}
+.category-choice:has(:checked) strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+.preview-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 8px;
+  margin-inline-end: -8px;
+  border-radius: var(--control-radius);
+  font-size: 0.875rem;
+  font-weight: 620;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.preview-all .chevron {
+  border-color: currentColor;
+}
+.preview-all:hover {
+  background: var(--control);
+  text-decoration: underline;
+}
+.panel-empty {
+  margin: 0;
+  padding: 16px var(--panel-pad);
+  color: var(--subtle);
+  font-size: 0.9375rem;
+}
+/* #endregion */

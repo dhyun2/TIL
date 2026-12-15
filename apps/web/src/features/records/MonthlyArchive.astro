@@ -1,0 +1,38 @@
+---
+// #region 월별 기록 목록
+import NoteSummary from '../../components/NoteSummary.astro';
+import Topics from '../../components/Topics.astro';
+import { months } from '../../content/notes';
+// #endregion
+---
+
+{months.map(({ month, entries }) => (
+  <section class="month" data-record-month aria-labelledby={'month-' + month}>
+    <div class="month-heading flex items-baseline">
+      <h3 id={'month-' + month}>{month.replace('-', '년 ')}월</h3>
+      <span class="count">
+        <span data-month-count>{entries.length}</span>편
+      </span>
+    </div>
+    <ul class="archive-list" role="list">
+      {entries.map((note, index) => (
+        <li
+          id={entries[index - 1]?.day !== note.day ? 'day-' + note.day : undefined}
+          data-record
+          data-day={note.day}
+          data-categories={note.areas.join(' ')}
+          data-topics={note.tags.join(' ')}
+        >
+          <a class="note-card" href={note.url}>
+            <NoteSummary note={note} />
+            <div class="card-footer flex flex-wrap items-center">
+              <Topics areas={note.areas} />
+              {note.level && <span class="note-level">난이도 · {note.level}</span>}
+            </div>
+            <span class="chevron" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

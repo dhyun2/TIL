@@ -1,0 +1,14 @@
+flowchart LR
+  editor[로컬 편집기] --> rules[공통 글 규격]
+  cli[작성 CLI] --> rules
+  rules --> note[title.md와 첨부 파일]
+  note --> pr[글 PR]
+  guide[리뷰 기준과 분야 설정] --> review[첫 리뷰]
+  pr --> review
+  review --> chat[PR 댓글과 학습 대화]
+  chat --> merge[병합 게시]
+  note --> merge
+  merge --> report[review.md]
+  note --> build[Astro 정적 빌드]
+  report --> build
+  build --> pages[GitHub Pages]

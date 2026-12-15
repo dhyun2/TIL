@@ -35,4 +35,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node apps/reviewer/create-report.js
+        run: node apps/reviewer/workflows/create-report.ts
