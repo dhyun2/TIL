@@ -9,6 +9,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-15 · [추천 목록이 바뀌는 순간의 Enter](https://dhyun2.github.io/TIL/notes/2026-12-15/02/)
 - 2026-12-15 · [keydown, input, compositionend](https://dhyun2.github.io/TIL/notes/2026-12-15/01/)
 - 2026-12-14 · [포털 홈 설계](https://dhyun2.github.io/TIL/notes/2026-12-14/02/)
 - 2026-12-14 · [Next.js App Router 첫 화면](https://dhyun2.github.io/TIL/notes/2026-12-14/01/)
