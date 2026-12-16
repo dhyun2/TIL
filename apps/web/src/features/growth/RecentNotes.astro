@@ -30,7 +30,7 @@ const [initialArea] = rankedAreas;
           <a
             class="preview-all"
             aria-label={label + ' 기록 전체 보기'}
-            href={sitePath() + (key === 'all' ? '' : '?category=' + key) + '#notes'}
+            href={sitePath() + '?period=all' + (key === 'all' ? '' : '&category=' + key) + '#notes'}
           >
             전체 보기<span class="chevron" aria-hidden="true"></span>
           </a>

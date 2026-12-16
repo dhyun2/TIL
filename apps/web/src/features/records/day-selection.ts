@@ -1,32 +1,95 @@
-// #region 달력과 날짜 링크
-const heading = document.querySelector<HTMLElement>('#archive-title')!;
-const resetDay = document.querySelector<HTMLAnchorElement>('[data-reset-day]')!;
-const days = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-calendar-day]'), (link) => ({
-  link,
-  href: link.href,
-  label: link.getAttribute('aria-label') ?? '',
-}));
+import { calendar, periods, type Period } from './calendar.ts';
 
-/** 달력의 유효한 날짜만 선택하고 해제 링크와 접근성 문구를 동기화한다. */
-export function selectDay(requested: string | null) {
-  const cell = days.find(({ link }) => link.dataset.calendarDay === requested);
-  const day = cell?.link.dataset.calendarDay || '';
-  for (const { link, href, label } of days) {
-    const selected = link === cell?.link;
-    link.href = selected ? resetDay.href : href;
-    link.setAttribute('aria-label', selected ? day + ' 선택 해제하고 모든 기록 보기' : label);
-    if (selected) link.setAttribute('aria-current', 'date');
-    else link.removeAttribute('aria-current');
+// #region 달력과 날짜 링크
+const plot = document.querySelector<HTMLElement>('[data-plot]')!;
+const reset = document.querySelector<HTMLAnchorElement>('[data-reset-day]')!;
+
+/** 선택한 검색어와 분야는 날짜 이동 후에도 유지한다. */
+function archiveUrl(period: Period, day = '') {
+  const url = new URL(location.href);
+  url.searchParams.set('period', period);
+  if (day) url.searchParams.set('day', day);
+  else url.searchParams.delete('day');
+  url.hash = 'notes';
+  return url.href;
+}
+
+/** 달력의 각 칸에 날짜와 글 수를 표시하고 기록이 있는 날만 링크로 만든다. */
+export function showCalendar(
+  today: string,
+  period: Period,
+  selected: string,
+  counts: Map<string, number>,
+) {
+  const yearly = period === 'year' || period === 'all';
+  const range = yearly ? 'year' : period;
+  document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.period === range));
+  });
+  const title = periods[period] + ' 기록';
+  document.querySelector('#archive-title')!.textContent = selected
+    ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+        new Date(selected),
+      ) + ' 기록'
+    : title;
+  reset.hidden = !selected && period === 'all';
+  reset.href = archiveUrl(selected ? period : 'all');
+  reset.textContent = selected ? title + ' 보기' : '모든 기록 보기';
+
+  let total = 0;
+  plot.className = yearly ? 'plot' : 'month-plot';
+  plot.replaceChildren();
+  if (yearly) {
+    const axes = document.createElement('div');
+    axes.className = 'axes';
+    for (const label of ['', '', '월', '', '수', '', '금', '']) {
+      axes.append(Object.assign(document.createElement('small'), { textContent: label }));
+    }
+    plot.append(axes);
   }
-  heading.textContent = day
-    ? new Intl.DateTimeFormat('ko-KR', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        timeZone: 'UTC',
-      }).format(new Date(day + 'T00:00:00Z')) + ' 기록'
-    : '모든 기록';
-  resetDay.hidden = !day;
-  return day;
+  for (const days of calendar(today, range)) {
+    const row = document.createElement('div');
+    row.className = yearly ? 'week' : 'calendar-month';
+    const label = document.createElement('small');
+    const first = days.find(({ day }) => day.endsWith('-01') && day <= today);
+    if (first) label.textContent = Number(first.day.slice(5, 7)) + '월';
+    row.append(label);
+    if (!yearly)
+      for (const name of '일월화수목금토') {
+        row.append(
+          Object.assign(document.createElement('span'), { className: 'weekday', textContent: name }),
+        );
+      }
+    for (const { day, weekday } of days) {
+      const count = day <= today ? (counts.get(day) ?? 0) : 0;
+      const cell = document.createElement(count ? 'a' : 'span');
+      cell.className = 'day';
+      cell.title = day + ' · ' + count + '편';
+      if (day === today) cell.classList.add('today');
+      if (day > today) cell.classList.add('future');
+      if (!yearly) {
+        cell.textContent = String(Number(day.slice(-2)));
+        cell.dataset.weekday = '일월화수목금토'[weekday];
+        if (day.endsWith('-01')) cell.style.setProperty('--first', String(weekday + 1));
+      }
+      if (cell instanceof HTMLAnchorElement) {
+        total++;
+        cell.classList.add('marked');
+        cell.dataset.level = String(Math.min(count, 5));
+        cell.dataset.calendarDay = day;
+        cell.href = archiveUrl(period, selected === day ? '' : day);
+        cell.setAttribute('aria-label', cell.title + (selected === day ? ' 선택 해제' : ' 보기'));
+        if (selected === day) cell.setAttribute('aria-current', 'date');
+      }
+      row.append(cell);
+    }
+    plot.append(row);
+  }
+  document.querySelector('[data-days-count]')!.textContent = periods[range] + ' · ' + total + '일 기록';
+  if (yearly && plot.parentElement) {
+    const scroll = plot.parentElement;
+    scroll.scrollLeft = scroll.scrollWidth;
+    plot.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
 }
 // #endregion
