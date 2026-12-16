@@ -17,7 +17,7 @@
     "starter": "node libs/journal/cli/starter.ts",
     "new": "node libs/journal/cli/new.ts",
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @til/web check",
-    "check": "pnpm lint:notes && pnpm typecheck && pnpm build",
+    "check": "pnpm lint:notes && node --test apps/web/tests/*.test.ts && pnpm typecheck && pnpm build",
     "format": "prettier --write \"apps/{web/src,reviewer}/**/*.{ts,astro,css}\" \"libs/journal/**/*.ts\" \"apps/web/astro.config.ts\""
   },
   "devDependencies": {

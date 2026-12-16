@@ -1,6 +1,7 @@
 ---
 import { reviewerName } from '@til/journal/review';
 import type { Note } from '../../content/notes';
+import { renderReviewMarkdown } from './review-markdown';
 
 // #region 첫 리뷰와 학습 대화
 /** 첫 리뷰와 학습 대화에 필요한 입력값이다. */
@@ -29,7 +30,7 @@ const turns = note.review_thread ?? [];
           {turns.map((turn) => (
             <li class={'review-turn review-turn--' + turn.role}>
               <span class="review-speaker">{turn.role === 'user' ? '나' : reviewerName}</span>
-              <p data-inline-code>{turn.text}</p>
+              <div class="review-message prose" set:html={renderReviewMarkdown(turn.text)} />
             </li>
           ))}
         </ol>

@@ -1,5 +1,3 @@
-import { renderInlineCode } from './inline-code.ts';
-
 // #region 상세 글 목차
 
 /** 제목에 고유 주소를 부여하고 계층에 맞는 목차 링크를 붙인다. */
@@ -82,6 +80,5 @@ function trackHeadings(headings: HTMLElement[], links: HTMLAnchorElement[]) {
   window.addEventListener('load', scheduleUpdate);
   update();
 }
-renderInlineCode();
 bindOutline();
 // #endregion
