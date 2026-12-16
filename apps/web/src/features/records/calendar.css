@@ -57,6 +57,17 @@
     white-space: nowrap;
     line-height: 1;
   }
+  [data-month-caption] {
+    margin: 0 0 6px 1.25rem;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: center;
+  }
+  [data-range='month'] .week small {
+    place-self: center;
+    font-size: 0.7rem;
+  }
   .axes small {
     align-self: center;
   }

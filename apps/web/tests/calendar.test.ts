@@ -11,6 +11,14 @@ test('기본 기간과 올바르지 않은 기간은 이번 달로 표시한다'
   assert.equal(calendar('2024-02-15', 'month').flat().length, 29);
 });
 
+test('1일이 토요일인 달은 첫날부터 마지막 날까지 6개 주로 나눈다', () => {
+  const weeks = calendar('2026-08-16', 'month');
+  assert.equal(weeks.length, 6);
+  assert.deepEqual(weeks[0], [{ day: '2026-08-01', weekday: 6 }]);
+  assert.equal(weeks[5][0].day, '2026-08-30');
+  assert.equal(weeks[5][1].day, '2026-08-31');
+});
+
 test('3개월은 연도를 넘어도 이번 달과 앞의 두 달을 온전히 표시한다', () => {
   const weeks = calendar('2027-01-31', 'quarter');
   assert.equal(weeks.flat().length, 92);

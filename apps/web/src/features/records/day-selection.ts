@@ -41,18 +41,25 @@ export function showCalendar(
   plot.closest<HTMLElement>('.calendar-body')!.dataset.range = range;
   plot.className = 'plot';
   plot.replaceChildren();
+  const caption = document.querySelector<HTMLElement>('[data-month-caption]')!;
+  caption.hidden = range !== 'month';
+  caption.textContent = Number(today.slice(5, 7)) + '월';
   const axes = document.createElement('div');
   axes.className = 'axes';
   for (const label of ['', '일', '월', '화', '수', '목', '금', '토']) {
     axes.append(Object.assign(document.createElement('small'), { textContent: label }));
   }
   plot.append(axes);
-  for (const days of calendar(today, range)) {
+  for (const [index, days] of calendar(today, range).entries()) {
     const row = document.createElement('div');
     row.className = 'week';
     const label = document.createElement('small');
-    const first = days.find(({ day }) => day.endsWith('-01') && day <= today);
-    if (first) label.textContent = Number(first.day.slice(5, 7)) + '월';
+    if (range === 'month') {
+      label.textContent = index + 1 + '주';
+    } else {
+      const first = days.find(({ day }) => day.endsWith('-01') && day <= today);
+      if (first) label.textContent = Number(first.day.slice(5, 7)) + '월';
+    }
     row.append(label);
     for (const { day, weekday } of days) {
       const count = day <= today ? (counts.get(day) ?? 0) : 0;
