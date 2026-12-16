@@ -9,6 +9,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-16 · [라이브러리 지연 로딩 후 성능 회귀](https://dhyun2.github.io/TIL/notes/2026-12-16/02/)
 - 2026-12-16 · [TBT와 INP](https://dhyun2.github.io/TIL/notes/2026-12-16/01/)
 - 2026-12-15 · [디자인 시스템은 기본적으로 빨라야 합니다](https://dhyun2.github.io/TIL/notes/2026-12-15/03/)
 - 2026-12-15 · [추천 목록이 바뀌는 순간의 Enter](https://dhyun2.github.io/TIL/notes/2026-12-15/02/)
