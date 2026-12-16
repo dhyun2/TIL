@@ -43,7 +43,7 @@ export function showCalendar(
   plot.replaceChildren();
   const axes = document.createElement('div');
   axes.className = 'axes';
-  for (const label of ['', '', '월', '', '수', '', '금', '']) {
+  for (const label of ['', '일', '월', '화', '수', '목', '금', '토']) {
     axes.append(Object.assign(document.createElement('small'), { textContent: label }));
   }
   plot.append(axes);
