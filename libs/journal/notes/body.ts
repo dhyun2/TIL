@@ -44,13 +44,15 @@ export function coverIssue(body: string, postId: string, assetExists?: (path: st
   if (assetExists && !assetExists(path)) return '표지 파일을 찾을 수 없습니다: ' + path;
 }
 
-/** 제목·주석·독립 이미지 이외에 공부한 내용이 있는지 검사한다. */
+/** 빈 템플릿과 독립 이미지 이외에 공부한 내용이 있는지 검사한다. */
 export function hasBody(author: string) {
   const visible = author
     .replace(/<!--[\s\S]*?-->/g, '')
     .split('\n')
     .filter(
       (line) =>
+        line.trim() !== '---' &&
+        line.trim() !== '**평가 포인트** ·' &&
         !/^\s*!\[[^\]]*\]\([^\n]*\)\s*$/.test(line) &&
         !/^ {0,3}(?:#{1,6}(?:\s|$)|`{3,}|~{3,})/.test(line),
     );
