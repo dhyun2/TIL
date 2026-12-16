@@ -23,12 +23,15 @@ test('3개월은 연도를 넘어도 이번 달과 앞의 두 달을 온전히 �
   );
 });
 
-test('52주와 이전에 공유한 날짜 링크가 열리는 범위를 확인한다', () => {
+test('최근 1년과 이전에 공유한 날짜 링크가 열리는 범위를 확인한다', () => {
   const today = '2026-12-16';
   const weeks = calendar(today, 'year');
-  assert.equal(weeks.length, 52);
-  assert.equal(weeks[0][0].weekday, 0);
-  assert.equal(weeks[51][3].day, today);
+  assert.equal(weeks.flat().length, 365);
+  assert.equal(weeks[0][0].day, '2025-12-17');
+  assert.equal(weeks.at(-1)?.at(-1)?.day, today);
+  assert.equal(rangeStart('2024-02-29', 'year'), '2023-03-01');
+  assert.equal(calendar('2024-12-31', 'year').flat().length, 366);
+  assert.equal(selectedPeriod(today, 'year', '2025-12-16'), 'all');
   assert.equal(selectedPeriod(today, null, '2026-11-26'), 'quarter');
   assert.equal(selectedPeriod(today, null, '2026-05-01'), 'year');
   assert.equal(selectedPeriod(today, null, '2023-01-01'), 'all');

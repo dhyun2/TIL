@@ -67,7 +67,8 @@ export function showCalendar(
       cell.title = day + ' · ' + count + '편';
       if (day === today) cell.classList.add('today');
       if (day > today) cell.classList.add('future');
-      if (!yearly) {
+      if (yearly) cell.style.gridRow = String(weekday + 2);
+      else {
         cell.textContent = String(Number(day.slice(-2)));
         cell.dataset.weekday = '일월화수목금토'[weekday];
         if (day.endsWith('-01')) cell.style.setProperty('--first', String(weekday + 1));

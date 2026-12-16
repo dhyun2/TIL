@@ -6,7 +6,7 @@ import './calendar.css';
   <header>
     <h2 id="calendar-title">학습 잔디</h2>
     <div class="periods" role="group" aria-label="기록 기간">
-      {Object.entries({ month: '1개월', quarter: '3개월', year: '52주' }).map(([period, label]) => (
+      {Object.entries({ month: '1개월', quarter: '3개월', year: '최근 1년' }).map(([period, label]) => (
         <button type="button" data-period={period} aria-pressed={period === 'month'}>
           {label}
         </button>
