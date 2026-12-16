@@ -132,10 +132,13 @@
     width: 100%;
   }
   .search-field {
-    flex: 1 1 7rem;
+    flex: 1 1 100%;
   }
   .filters input {
     width: 100%;
+  }
+  .category-field {
+    flex: 1 1 0;
   }
   .category-field select {
     min-width: 0;

@@ -20,6 +20,7 @@ import { months } from '../../content/notes';
           id={entries[index - 1]?.day !== note.day ? 'day-' + note.day : undefined}
           data-record
           data-day={note.day}
+          data-level={note.level ?? '미지정'}
           data-categories={note.areas.join(' ')}
           data-topics={note.tags.join(' ')}
         >

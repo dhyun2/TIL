@@ -37,29 +37,23 @@ export function showCalendar(
   reset.textContent = selected ? title + ' 보기' : '모든 기록 보기';
 
   let total = 0;
-  plot.className = yearly ? 'plot' : 'month-plot';
+  let posts = 0;
+  plot.closest<HTMLElement>('.calendar-body')!.dataset.range = range;
+  plot.className = 'plot';
   plot.replaceChildren();
-  if (yearly) {
-    const axes = document.createElement('div');
-    axes.className = 'axes';
-    for (const label of ['', '', '월', '', '수', '', '금', '']) {
-      axes.append(Object.assign(document.createElement('small'), { textContent: label }));
-    }
-    plot.append(axes);
+  const axes = document.createElement('div');
+  axes.className = 'axes';
+  for (const label of ['', '', '월', '', '수', '', '금', '']) {
+    axes.append(Object.assign(document.createElement('small'), { textContent: label }));
   }
+  plot.append(axes);
   for (const days of calendar(today, range)) {
     const row = document.createElement('div');
-    row.className = yearly ? 'week' : 'calendar-month';
+    row.className = 'week';
     const label = document.createElement('small');
     const first = days.find(({ day }) => day.endsWith('-01') && day <= today);
     if (first) label.textContent = Number(first.day.slice(5, 7)) + '월';
     row.append(label);
-    if (!yearly)
-      for (const name of '일월화수목금토') {
-        row.append(
-          Object.assign(document.createElement('span'), { className: 'weekday', textContent: name }),
-        );
-      }
     for (const { day, weekday } of days) {
       const count = day <= today ? (counts.get(day) ?? 0) : 0;
       const cell = document.createElement(count ? 'a' : 'span');
@@ -67,14 +61,10 @@ export function showCalendar(
       cell.title = day + ' · ' + count + '편';
       if (day === today) cell.classList.add('today');
       if (day > today) cell.classList.add('future');
-      if (yearly) cell.style.gridRow = String(weekday + 2);
-      else {
-        cell.textContent = String(Number(day.slice(-2)));
-        cell.dataset.weekday = '일월화수목금토'[weekday];
-        if (day.endsWith('-01')) cell.style.setProperty('--first', String(weekday + 1));
-      }
+      cell.style.gridRow = String(weekday + 2);
       if (cell instanceof HTMLAnchorElement) {
         total++;
+        posts += count;
         cell.classList.add('marked');
         cell.dataset.level = String(Math.min(count, 5));
         cell.dataset.calendarDay = day;
@@ -86,7 +76,9 @@ export function showCalendar(
     }
     plot.append(row);
   }
-  document.querySelector('[data-days-count]')!.textContent = periods[range] + ' · ' + total + '일 기록';
+  document.querySelector('[data-summary-period]')!.textContent = periods[range];
+  document.querySelector('[data-days-count]')!.textContent = total + '일';
+  document.querySelector('[data-posts-count]')!.textContent = posts + '편';
   if (yearly && plot.parentElement) {
     const scroll = plot.parentElement;
     scroll.scrollLeft = scroll.scrollWidth;

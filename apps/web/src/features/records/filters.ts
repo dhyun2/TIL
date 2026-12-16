@@ -10,6 +10,7 @@ const search = document.querySelector<HTMLInputElement>('[data-record-filters] i
 const category = document.querySelector<HTMLSelectElement>(
   '[data-record-filters] select[name=category]',
 )!;
+const level = document.querySelector<HTMLSelectElement>('[data-record-filters] select[name=level]')!;
 const results = document.querySelector<HTMLElement>('[data-filter-status]')!;
 const empty = document.querySelector<HTMLElement>('[data-filter-empty]')!;
 
@@ -24,6 +25,7 @@ const months = Array.from(document.querySelectorAll<HTMLElement>('[data-record-m
   records: Array.from(month.querySelectorAll<HTMLElement>('[data-record]'), (entry) => ({
     entry,
     day: entry.dataset.day ?? '',
+    level: entry.dataset.level ?? '미지정',
     categories: (entry.dataset.categories ?? '').split(/\s+/),
     text: normalize(`${entry.textContent} ${entry.dataset.topics}`),
   })),
@@ -40,7 +42,7 @@ for (const { records } of months) {
 /** 월별 목록과 전체 글 수를 같은 검색 결과로 갱신한다. */
 function applyFilters() {
   const query = normalize(search.value);
-  const matches = recordFilter(day, category.value, query);
+  const matches = recordFilter(day, category.value, query, level.value);
 
   let visible = 0;
   for (const group of months) {
@@ -69,17 +71,19 @@ function readUrl() {
   showCalendar(today, period, day, counts);
   if (!form) return;
   search.value = params.get('q') || '';
-  const requested = params.get('category') ?? '';
-  category.value = Array.from(category.options).some((option) => option.value === requested)
-    ? requested
-    : '';
+  for (const select of [category, level]) {
+    const requested = params.get(select.name) ?? '';
+    select.value = Array.from(select.options).some((option) => option.value === requested)
+      ? requested
+      : '';
+  }
   applyFilters();
 }
 
 /** 검색어와 분야를 현재 주소와 날짜 링크에 동일하게 반영한다. */
 function withFilters(href: string) {
   const url = new URL(href);
-  for (const field of [search, category]) {
+  for (const field of [search, category, level]) {
     const value = field.value.trim();
     if (value) url.searchParams.set(field.name, value);
     else url.searchParams.delete(field.name);
@@ -117,6 +121,7 @@ if (form) {
   });
   search.addEventListener('input', update);
   category.addEventListener('change', update);
+  level.addEventListener('change', update);
 }
 addEventListener('popstate', readUrl);
 window.addEventListener('pageshow', (event) => {

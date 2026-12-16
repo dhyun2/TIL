@@ -35,6 +35,15 @@ import { sitePath } from '../../content/paths';
           ))}
         </select>
       </label>
+      <label class="category-field">
+        <span class="sr-only">난이도</span>
+        <select name="level">
+          <option value="">전체 난이도</option>
+          {['기초', '표준', '전문', '미지정'].map((level) => (
+            <option value={level}>{level}</option>
+          ))}
+        </select>
+      </label>
     </form>
   )}
 </div>

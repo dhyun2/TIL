@@ -13,18 +13,30 @@ import './calendar.css';
       ))}
     </div>
   </header>
-  <div class="calendar-scroll">
-    <div data-plot></div>
+  <div class="calendar-body">
+    <div class="calendar-scroll">
+      <div data-plot></div>
+    </div>
+    <footer>
+      <div class="calendar-summary" aria-live="polite">
+        <p data-summary-period></p>
+        <div class="stats">
+          <div>
+            기록한 날<strong data-days-count></strong>
+          </div>
+          <div>
+            작성한 글<strong data-posts-count></strong>
+          </div>
+        </div>
+      </div>
+      <span class="scale" aria-label="하루 기록 수">
+        {['0편', '1편', '2편', '3편', '4편', '5편 이상'].map((label, level) => (
+          <span>
+            <b data-level={level}></b>
+            {label}
+          </span>
+        ))}
+      </span>
+    </footer>
   </div>
-  <footer>
-    <p data-days-count aria-live="polite"></p>
-    <span class="scale" aria-label="하루 기록 수">
-      {['0편', '1편', '2편', '3편', '4편', '5편 이상'].map((label, level) => (
-        <span>
-          <b data-level={level}></b>
-          {label}
-        </span>
-      ))}
-    </span>
-  </footer>
 </section>

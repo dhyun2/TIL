@@ -30,6 +30,7 @@
     margin: 0;
   }
   .calendar-scroll {
+    min-width: 0;
     overflow-x: auto;
     padding: 4px;
     margin-inline: -4px;
@@ -42,7 +43,7 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: var(--gap);
-    margin-top: 18px;
+    margin-top: 0;
   }
   .axes,
   .week {
@@ -69,7 +70,8 @@
     box-shadow: inset 0 0 0 1px #8695b9;
   }
   .future {
-    visibility: hidden;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--rule);
   }
   [data-level='1'] {
     background: #c3cfef;
@@ -134,89 +136,103 @@
     background: var(--surface);
     box-shadow: 0 1px 4px #1c233620;
   }
-  .calendar-month {
-    display: grid;
-    grid-template-columns: 2rem repeat(31, minmax(0, 1fr));
+
+  .calendar-body {
+    margin-top: 18px;
+  }
+  .calendar-summary,
+  .stats,
+  .stats div {
+    display: flex;
+    gap: 12px;
     align-items: center;
-    gap: clamp(2px, 0.3vw, 5px);
-    padding-top: 1.6rem;
-    margin-top: 12px;
   }
-  .calendar-month small {
-    font-size: 0.78rem;
-    font-weight: 600;
+  .stats div {
+    gap: 5px;
   }
-  .calendar-month .day {
-    display: grid;
-    place-items: center;
-    aspect-ratio: auto;
-    min-height: 2.25rem;
-    position: relative;
+  .stats strong {
     color: var(--ink);
-    font-size: 0.78rem;
-    border-radius: 6px;
-    text-decoration: none;
-    font-variant-numeric: tabular-nums;
   }
-  .calendar-month .day::before {
-    content: attr(data-weekday);
-    position: absolute;
-    bottom: calc(100% + 4px);
-    color: var(--subtle);
-    font-size: 0.68rem;
-    font-weight: 400;
-  }
-  .calendar-month .future {
-    visibility: visible;
-    background: transparent;
-    box-shadow: inset 0 0 0 1px var(--rule);
-    color: var(--subtle);
-  }
-  .calendar-month .marked {
-    font-weight: 700;
-  }
-  .calendar-month :is([data-level='3'], [data-level='4'], [data-level='5']) {
-    color: white;
-  }
-  @media (min-width: 901px) {
-    .weekday {
-      display: none;
+  .calendar-body:not([data-range='year']) {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 24px;
+    .plot {
+      width: max-content;
+      min-width: 0;
+      --gap: 4px;
+      grid-auto-columns: 1.45rem;
     }
-  }
-  @media (max-width: 900px) {
-    .month-plot {
+    footer,
+    .calendar-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      margin: 0;
+      gap: 20px;
+    }
+    .calendar-summary {
+      gap: 12px;
+    }
+    .calendar-summary p {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .stats {
+      gap: 28px;
+    }
+    .stats div {
       display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      gap: 16px;
-    }
-    .calendar-month {
-      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 4px;
-      padding-top: 0;
-      align-content: start;
+      font-size: 0.82rem;
     }
-    .calendar-month small {
-      grid-column: 1/-1;
-      margin-block: 4px 6px;
+    .stats strong {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
     }
-    .calendar-month .day {
-      grid-column: var(--first, auto);
-      min-height: 2rem;
-    }
-    .calendar-month .day::before {
-      content: none;
-    }
-    .calendar-month .weekday {
-      text-align: center;
-      color: var(--subtle);
-      font-size: 0.7rem;
+    .stats div + div {
+      border-left: 1px solid var(--rule);
+      padding-left: 28px;
     }
   }
-  @media (max-width: 740px) {
-    .month-plot {
-      grid-auto-flow: row;
-      gap: 10px;
+  @media (max-width: 800px) {
+    .calendar-body:not([data-range='year']) {
+      flex-direction: column;
+      gap: 12px;
+      .calendar-scroll {
+        max-width: 100%;
+      }
+      .plot {
+        grid-auto-columns: clamp(16px, 4.7vw, 23px);
+        --gap: 3px;
+      }
+      footer {
+        align-items: center;
+        gap: 10px;
+      }
+      .calendar-summary {
+        flex-direction: row;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stats div {
+        display: flex;
+        font-size: 0.75rem;
+      }
+      .stats strong {
+        font-size: 0.94rem;
+      }
+      .stats div + div {
+        padding-left: 10px;
+      }
+      .scale {
+        justify-content: center;
+      }
+    }
+    .calendar-body[data-range='month'] .plot {
+      grid-auto-columns: 1.5rem;
     }
     .periods button {
       padding-inline: 8px;

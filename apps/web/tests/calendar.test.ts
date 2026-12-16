@@ -8,19 +8,19 @@ test('기본 기간과 올바르지 않은 기간은 이번 달로 표시한다'
     assert.equal(selectedPeriod('2026-12-16', period, ''), 'month');
   }
   assert.equal(rangeStart('2026-12-16', 'month'), '2026-12-01');
-  assert.equal(calendar('2024-02-15', 'month')[0].length, 29);
+  assert.equal(calendar('2024-02-15', 'month').flat().length, 29);
 });
 
 test('3개월은 연도를 넘어도 이번 달과 앞의 두 달을 온전히 표시한다', () => {
-  const rows = calendar('2027-01-31', 'quarter');
-  assert.deepEqual(
-    rows.map((row) => row[0].day),
-    ['2026-11-01', '2026-12-01', '2027-01-01'],
-  );
-  assert.deepEqual(
-    rows.map((row) => row.length),
-    [30, 31, 31],
-  );
+  const weeks = calendar('2027-01-31', 'quarter');
+  assert.equal(weeks.flat().length, 92);
+  assert.equal(weeks[0][0].day, '2026-11-01');
+  assert.equal(weeks.at(-1)?.at(-1)?.day, '2027-01-31');
+  assert.ok(weeks.every((week) => week.length <= 7 && week[0].weekday === 0));
+  const month = calendar('2026-12-16', 'month');
+  assert.equal(month[0][0].weekday, 2);
+  assert.equal(month[1][0].day, '2026-12-06');
+  assert.equal(month.at(-1)?.at(-1)?.day, '2026-12-31');
 });
 
 test('최근 1년과 이전에 공유한 날짜 링크가 열리는 범위를 확인한다', () => {

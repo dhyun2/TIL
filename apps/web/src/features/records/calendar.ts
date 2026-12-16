@@ -33,20 +33,20 @@ export function selectedPeriod(today: string, value: string | null, day: string)
       : 'all';
 }
 
-/** 월별은 한 달씩, 연간은 일주일씩 묶는다. 마지막 줄의 미래 날짜도 위치를 유지한다. */
+/** 일요일마다 새 열을 시작하고 월 단위 보기에서는 월말까지 자리를 유지한다. */
 export function calendar(today: string, period: Period) {
   const yearly = period === 'year' || period === 'all';
   const start = rangeStart(today, yearly ? 'year' : period);
   const date = new Date(start + 'T00:00:00Z');
-  const rows: { day: string; weekday: number }[][] = [];
+  const weeks: { day: string; weekday: number }[][] = [];
   const end = new Date(today + 'T00:00:00Z');
   if (!yearly) end.setUTCMonth(end.getUTCMonth() + 1, 0);
   while (date <= end) {
     const weekday = date.getUTCDay();
-    if (!rows.length || (yearly ? weekday === 0 : date.getUTCDate() === 1)) rows.push([]);
-    rows.at(-1)!.push({ day: date.toISOString().slice(0, 10), weekday });
+    if (!weeks.length || weekday === 0) weeks.push([]);
+    weeks.at(-1)!.push({ day: date.toISOString().slice(0, 10), weekday });
     date.setUTCDate(date.getUTCDate() + 1);
   }
-  return rows;
+  return weeks;
 }
 // #endregion
