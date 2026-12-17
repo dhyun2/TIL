@@ -9,6 +9,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-17 · [시세 웹뷰 복구](https://dhyun2.github.io/TIL/notes/2026-12-17/02/)
 - 2026-12-17 · [SSE 재연결](https://dhyun2.github.io/TIL/notes/2026-12-17/01/)
 - 2026-12-16 · [라이브러리 지연 로딩 후 성능 회귀](https://dhyun2.github.io/TIL/notes/2026-12-16/02/)
 - 2026-12-16 · [TBT와 INP](https://dhyun2.github.io/TIL/notes/2026-12-16/01/)
