@@ -9,6 +9,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-23 · [Playwright의 자동 대기와 예약 취소 검증](https://dhyun2.github.io/TIL/notes/2026-12-23/01/)
 - 2026-12-22 · [HTTPS WebView인데 실시간 알림이 안 온다](https://dhyun2.github.io/TIL/notes/2026-12-22/03/)
 - 2026-12-22 · [HTTP와 HTTPS 그리고 SSE와 WebSocket](https://dhyun2.github.io/TIL/notes/2026-12-22/02/)
 - 2026-12-22 · [SSE 시세 화면의 인증 만료와 재연결](https://dhyun2.github.io/TIL/notes/2026-12-22/01/)
