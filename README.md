@@ -9,6 +9,7 @@
 ## 공부 기록
 
 <!-- study-index:start -->
+- 2026-12-24 · [z-index를 높여도 메뉴가 가려지는 이유](https://dhyun2.github.io/TIL/notes/2026-12-24/01/)
 - 2026-12-23 · [예약 취소 E2E에서 회귀를 잡는 방법](https://dhyun2.github.io/TIL/notes/2026-12-23/02/)
 - 2026-12-23 · [Playwright의 자동 대기와 예약 취소 검증](https://dhyun2.github.io/TIL/notes/2026-12-23/01/)
 - 2026-12-22 · [HTTPS WebView인데 실시간 알림이 안 온다](https://dhyun2.github.io/TIL/notes/2026-12-22/03/)
